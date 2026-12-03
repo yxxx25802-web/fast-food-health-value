@@ -178,6 +178,14 @@
   .sodrow .pc{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
   @media (max-width:560px){.sodrow{grid-template-columns:104px 1fr 62px;font-size:13px}}
 
+  /* quota checker rows */
+  .qrow{display:grid;grid-template-columns:128px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .qrow:last-of-type{border-bottom:none}
+  .qrow .qn{font-weight:700}
+  .qrow .qt{font-family:"IBM Plex Mono",monospace;text-align:right}
+  .qrow .qt small{display:block;color:var(--ink2);font-size:12px}
+  @media (max-width:560px){.qrow{grid-template-columns:96px 1fr auto;font-size:13px}}
+
   .callout{border:1px solid var(--amber);background:var(--amber-soft);border-radius:14px;padding:16px 18px;font-size:15px}
   .callout b{font-weight:800}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -224,6 +232,7 @@
     <a href="#allbrands">All 30 brands</a>
     <a href="#combos">Standard combos</a>
     <a href="#gyg">GYG value</a>
+    <a href="#quota">$3 burrito quotas</a>
     <a href="#cost">Cost analysis</a>
     <a href="#crossover">When fast food stops being cheap</a>
     <a href="#platters">McDonald's Platters</a>
@@ -550,8 +559,85 @@
           <li>It's <b>not a healthy breakfast</b>: ~577–593 kcal with 1,080–1,340 mg sodium (AU figures). Bacon is the saltiest at 1,340 mg.</li>
           <li><b>Outlet list conflicts:</b> the official T&amp;Cs exclude Suntec City, Pasir Ris Mall and others, but a 1 Dec 2026 listing names 20 stores including them — check your store before going.</li>
         </ul>
-        <p style="margin-top:8px"><b>Verdict:</b> genuinely cheaper — but only on the morning of the 3rd, only before 10:30am, and only if a brekkie burrito is what you wanted.</p>
+        <p style="margin-top:8px"><b>Verdict:</b> genuinely cheaper — but only on the morning of the 3rd, only before 10:30am, and only if a brekkie burrito is what you wanted. How it stacks against your daily nutrient quotas — and why buying three is no better value than buying one — is <a href="#quota">worked out below</a>.</p>
       </div>
+    </div>
+
+    <div id="quota" style="margin-top:30px">
+      <h3 style="margin-bottom:8px">The $3 Brekkie Burrito vs your daily nutrient quotas — how many break the quota?</h3>
+      <p style="color:var(--ink2);max-width:78ch"><b>Reference day (stated, not personalised):</b> 2,000 kcal/day; sodium 2,000 mg/day (HPB guidance, the same figure used throughout this app); saturated fat &lt;10% of energy (&lt;22 g/day); total fat 20–35% of energy (44–78 g/day); free sugars WHO &lt;10% of energy (&lt;50 g/day, ideally &lt;5% = &lt;25 g/day); protein 0.8–1.0 g/kg (56–70 g/day for a 70 kg adult — a floor, not a cap); fibre 20 g/day minimum (HPB). <b>Single-meal quota = one third of the daily figure</b> (three meals a day). Calories, sodium, saturated fat, total fat and sugar are caps — exceeding them breaks the quota. Protein and fibre are floors — more helps, less falls short. Nutrition is AU data (GYG Australia official guide, March 2026); GYG SG publishes no SG nutrition.</p>
+
+      <h3 style="margin:22px 0 10px">Per burrito, by filling (AU)</h3>
+      <div class="tblwrap">
+        <table class="data">
+          <thead><tr><th>Filling</th><th class="num">kcal</th><th class="num">Protein</th><th class="num">Total fat</th><th class="num">Sat fat</th><th class="num">Sugars</th><th class="num">Fibre</th><th class="num">Sodium</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Filling"><b>Bacon</b></td><td class="num" data-label="kcal">587</td><td class="num" data-label="Protein">25.3 g</td><td class="num" data-label="Total fat">33.3 g</td><td class="num" data-label="Sat fat">12.1 g</td><td class="num" data-label="Sugars">2.7 g</td><td class="num" data-label="Fibre">3.2 g</td><td class="num" data-label="Sodium">1,340 mg</td></tr>
+            <tr><td data-label="Filling"><b>Chicken Chorizo</b></td><td class="num" data-label="kcal">577</td><td class="num" data-label="Protein">22.7 g</td><td class="num" data-label="Total fat">33.7 g</td><td class="num" data-label="Sat fat">12.0 g</td><td class="num" data-label="Sugars">2.5 g</td><td class="num" data-label="Fibre">3.2 g</td><td class="num" data-label="Sodium">1,200 mg</td></tr>
+            <tr><td data-label="Filling"><b>Sautéed Veg + Guac</b></td><td class="num" data-label="kcal">591</td><td class="num" data-label="Protein">19.3 g</td><td class="num" data-label="Total fat">35.6 g</td><td class="num" data-label="Sat fat">11.7 g</td><td class="num" data-label="Sugars">3.9 g</td><td class="num" data-label="Fibre">4.4 g</td><td class="num" data-label="Sodium">1,080 mg</td></tr>
+            <tr><td data-label="Filling"><b>Pulled Shiitake</b></td><td class="num" data-label="kcal">593</td><td class="num" data-label="Protein">21.6 g</td><td class="num" data-label="Total fat">34.7 g</td><td class="num" data-label="Sat fat">13.2 g</td><td class="num" data-label="Sugars">2.6 g</td><td class="num" data-label="Fibre">6.1 g</td><td class="num" data-label="Sodium">1,180 mg</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:22px 0 10px">How many burritos break each quota — the same answer for every filling, except sugar</h3>
+      <div class="tblwrap">
+        <table class="data">
+          <thead><tr><th>Nutrient</th><th>Daily quota</th><th>Meal quota (⅓)</th><th>Breaks the MEAL quota at</th><th>Breaks the DAILY quota at</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Nutrient"><b>Sodium</b></td><td data-label="Daily quota">2,000 mg</td><td data-label="Meal quota (⅓)">~667 mg</td><td data-label="Breaks the MEAL quota at"><b>1</b> — 1,080–1,340 mg is 54–67% of the whole day in one burrito</td><td data-label="Breaks the DAILY quota at"><b>2</b> — 2,160–2,680 mg = 108–134% of the day</td></tr>
+            <tr><td data-label="Nutrient"><b>Saturated fat</b></td><td data-label="Daily quota">&lt;22 g</td><td data-label="Meal quota (⅓)">~7.3 g</td><td data-label="Breaks the MEAL quota at"><b>1</b> — 11.7–13.2 g = 53–60% of the day</td><td data-label="Breaks the DAILY quota at"><b>2</b> — 23.4–26.4 g = 106–120% of the day</td></tr>
+            <tr><td data-label="Nutrient"><b>Total fat</b></td><td data-label="Daily quota">44–78 g</td><td data-label="Meal quota (⅓)">~15–26 g</td><td data-label="Breaks the MEAL quota at"><b>1</b> — 33.3–35.6 g, above even the top of the meal share</td><td data-label="Breaks the DAILY quota at"><b>3</b> — 99.9–106.8 g = 128–137% of the top of the daily range</td></tr>
+            <tr><td data-label="Nutrient"><b>Calories</b></td><td data-label="Daily quota">2,000 kcal</td><td data-label="Meal quota (⅓)">~667 kcal</td><td data-label="Breaks the MEAL quota at"><b>2</b> — 1,154–1,186 kcal</td><td data-label="Breaks the DAILY quota at"><b>4</b> — 2,308–2,372 kcal; beyond the app cap of 3, counter only</td></tr>
+            <tr><td data-label="Nutrient"><b>Sugar</b></td><td data-label="Daily quota">&lt;25 g (ideal)</td><td data-label="Meal quota (⅓)">~8.3 g</td><td data-label="Breaks the MEAL quota at"><b>3</b> — only for Sautéed Veg + Guac: 3 × 3.9 g = 11.7 g. The other three fillings stay under at 3 (7.5–8.1 g)</td><td data-label="Breaks the DAILY quota at">Never at 1–3 — even 11.7 g is under half the 25 g ideal daily cap</td></tr>
+            <tr><td data-label="Nutrient"><b>Protein</b> (floor)</td><td data-label="Daily quota">56–70 g</td><td data-label="Meal quota (⅓)">~19–23 g</td><td data-label="Breaks the MEAL quota at">— 1 burrito meets the meal floor for every filling</td><td data-label="Breaks the DAILY quota at">— 3 burritos ≈ 58–76 g, roughly meeting the day's protein — the only quota where more helps</td></tr>
+            <tr><td data-label="Nutrient"><b>Fibre</b> (floor)</td><td data-label="Daily quota">20 g</td><td data-label="Meal quota (⅓)">~7–8 g</td><td data-label="Breaks the MEAL quota at">— 1 burrito is 3.2–6.1 g, below the meal floor</td><td data-label="Breaks the DAILY quota at">— even 3 burritos = 9.6–18.3 g, still short of the day's fibre</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:14px"><b>The verdict in one line:</b> one burrito already breaks the single-meal quota for sodium and saturated fat (and total fat); two break the daily quota for sodium and saturated fat; three break the daily total-fat range and leave only ~220–270 kcal for the rest of the day. Sugar only breaks the meal quota at three, and only for Sautéed Veg + Guac — it never breaks the daily quota; fibre is never met, even at three.</div>
+
+      <div class="tool" style="margin-top:14px">
+        <h3>Quota checker — pick a filling and a quantity</h3>
+        <p class="sub">Totals for that many burritos against the reference day above. Sugar's meal quota is ~8.3 g — one third of the WHO ideal daily cap (&lt;25 g) — so three Sautéed Veg + Guac burritos (11.7 g) break the meal quota, though never the daily one; the other fillings stay under at any quantity. The app caps the deal at 3 per member; 4 is counter only.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="gyg-check-grid">
+          <div>
+            <label class="fl" for="brekFill">Filling</label>
+            <select id="brekFill">
+              <option value="bacon">Bacon — 587 kcal · 1,340 mg sodium</option>
+              <option value="chorizo">Chicken Chorizo — 577 kcal · 1,200 mg sodium</option>
+              <option value="veg">Sautéed Vegetables + Guacamole — 591 kcal · 1,080 mg sodium</option>
+              <option value="shiitake">Pulled Shiitake — 593 kcal · 1,180 mg sodium</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl">How many?</label>
+            <div class="seg" role="group" aria-label="Number of burritos">
+              <button type="button" class="qtyBtn" data-n="1" aria-pressed="true">1</button>
+              <button type="button" class="qtyBtn" data-n="2" aria-pressed="false">2</button>
+              <button type="button" class="qtyBtn" data-n="3" aria-pressed="false">3 (app cap)</button>
+              <button type="button" class="qtyBtn" data-n="4" aria-pressed="false">4 · counter only</button>
+            </div>
+          </div>
+        </div>
+        <div id="quotaRows" style="margin-top:14px"></div>
+        <div class="result-line" id="quotaMoney"></div>
+        <p class="note" id="quotaVerdict" style="margin-top:8px"></p>
+      </div>
+
+      <h3 style="margin:26px 0 8px">And the money: more is just more — the cost performance never improves</h3>
+      <p style="color:var(--ink2);max-width:78ch;margin-bottom:12px">The deal is a flat $3 per burrito, saving $4 (U.P. $7.00) every time — so there is no bulk advantage to exploit. Buying three does not make any single burrito cheaper; it only triples the sodium and saturated fat, and triples the chance a burrito goes uneaten — in which case the $3 is wasted, not saved.</p>
+      <div class="tblwrap">
+        <table class="data">
+          <thead><tr><th>Burritos</th><th class="num">You pay</th><th class="num">Usual value</th><th class="num">You save</th><th class="num">Value per $1 spent</th><th class="num">Saving per $1 spent</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Burritos"><b>1</b></td><td class="num" data-label="You pay">$3</td><td class="num" data-label="Usual value">$7</td><td class="num" data-label="You save">$4</td><td class="num" data-label="Value per $1 spent">$2.33</td><td class="num" data-label="Saving per $1 spent">$1.33</td></tr>
+            <tr><td data-label="Burritos"><b>2</b></td><td class="num" data-label="You pay">$6</td><td class="num" data-label="Usual value">$14</td><td class="num" data-label="You save">$8</td><td class="num" data-label="Value per $1 spent">$2.33</td><td class="num" data-label="Saving per $1 spent">$1.33</td></tr>
+            <tr><td data-label="Burritos"><b>3</b></td><td class="num" data-label="You pay">$9</td><td class="num" data-label="Usual value">$21</td><td class="num" data-label="You save">$12</td><td class="num" data-label="Value per $1 spent">$2.33</td><td class="num" data-label="Saving per $1 spent">$1.33</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">App cap is max 3 per member (1 single $3 burrito + 1 combo of two for $6); over the counter guests may buy more, subject to availability. <b>So: buy one for yourself; buy up to three only if each one is eaten by someone today.</b></p>
     </div>
 
     <div class="tool" style="margin-top:14px">
@@ -874,7 +960,7 @@
 
   <footer>
     <p><b>Sources:</b> brand official sites and nutrition guides (McDonald's SG, KFC SG, Subway SG nutrition PDF Oct 2026, Stuff'd SG nutrition calculator, GYG Australia nutrition guide Mar 2026, Popeyes US Nov 2026, Wingstop US Apr 2025, Jollibee US, Church's Texas Chicken US 2025, MOS Burger Japan), GYG SG official blog offer T&amp;Cs, McDelivery T&amp;Cs (21 Aug 2026), My McDonald's app screenshots (breakfast Platters prices, 155 outlets, 2–3 Dec 2026), The Woodleigh Mall store list (crawled 1 Dec 2026), NEX directory via Places and guides, SFA licence records, and delivery/aggregator listings (foodpanda, GrabFood, menussingapore) where official prices don't exist. Every score in this app is reproducible from the stated formula and the item figures shown.</p>
-    <p>Prepared 2 December 2026; McDonald's Platters prices, the health-ROI benchmark, the macronutrient head-to-head table and the macro/micro rankings added 3 December 2026. Prices and offers are December 2026 as checked; menus, prices and offers change — verify at the counter before ordering, especially the single-sourced and conflicting figures flagged above.</p>
+    <p>Prepared 2 December 2026; McDonald's Platters prices, the health-ROI benchmark, the macronutrient head-to-head table, the macro/micro rankings and the $3 Brekkie Burrito quota comparison added 3 December 2026. Prices and offers are December 2026 as checked; menus, prices and offers change — verify at the counter before ordering, especially the single-sourced and conflicting figures flagged above.</p>
   </footer>
 </main>
 
@@ -1311,6 +1397,69 @@ var PLAT_COLS = ["Outlet","Breakfast Deluxe","Deluxe Meal","Big Breakfast\u00ae"
   }
   sel.addEventListener("change", render);
   minEl.addEventListener("input", render); fareEl.addEventListener("input", render);
+  render();
+})();
+
+/* ================= $3 BREKKIE QUOTA CHECKER ================= */
+(function(){
+  var FILLINGS = {
+    bacon:{name:"Bacon", kcal:587, protein:25.3, fat:33.3, satfat:12.1, sugar:2.7, fibre:3.2, sodium:1340},
+    chorizo:{name:"Chicken Chorizo", kcal:577, protein:22.7, fat:33.7, satfat:12.0, sugar:2.5, fibre:3.2, sodium:1200},
+    veg:{name:"Sautéed Vegetables + Guacamole", kcal:591, protein:19.3, fat:35.6, satfat:11.7, sugar:3.9, fibre:4.4, sodium:1080},
+    shiitake:{name:"Pulled Shiitake", kcal:593, protein:21.6, fat:34.7, satfat:13.2, sugar:2.6, fibre:6.1, sodium:1180}
+  };
+  /* [label, key, unit, daily quota, meal quota, kind] — fat is judged against the top of its
+     44–78 g daily range (meal share top ~26 g); sugar against the WHO ideal daily cap (<25 g),
+     with a meal quota of one third of that (~8.3 g). */
+  var QUOTAS = [
+    ["Sodium","sodium","mg",2000,667,"cap"],
+    ["Saturated fat","satfat","g",22,7.3,"cap"],
+    ["Total fat","fat","g",78,26,"cap"],
+    ["Calories","kcal","kcal",2000,667,"cap"],
+    ["Sugar","sugar","g",25,8.3,"cap"],
+    ["Protein (floor)","protein","g",56,19,"floor"],
+    ["Fibre (floor)","fibre","g",20,7,"floor"]
+  ];
+  var VERDICTS = {
+    1:"<b>One burrito</b> already breaks the single-meal quota for sodium, saturated fat and total fat. For one person, one is the sweet spot.",
+    2:"<b>Two burritos</b> break the daily quota for sodium and saturated fat. Worth it only if the second one is feeding someone else.",
+    3:"<b>Three burritos</b> break the daily total-fat range too, and leave only ~220–270 kcal for the rest of the day. Three only makes sense split between people eating today.",
+    4:"<b>Four burritos</b> break the daily calorie quota as well — and 4 is past the app cap of 3 (counter only, subject to availability)."
+  };
+  var n = 1;
+  var btns = document.querySelectorAll(".qtyBtn");
+  function fmt1(v){ return (Math.round(v*10)/10).toLocaleString("en-SG"); }
+  function render(){
+    var f = FILLINGS[document.getElementById("brekFill").value];
+    var html = "";
+    QUOTAS.forEach(function(q){
+      var t = f[q[1]]*n;
+      var pc = Math.round(t/q[3]*100);
+      var pill, total;
+      if (q[5]==="cap"){
+        if (t > q[3]) pill = '<span class="pill r">Breaks the DAILY quota</span>';
+        else if (t > q[4]) pill = '<span class="pill a">Breaks the meal quota</span>';
+        else pill = '<span class="pill g">Within both quotas</span>';
+      } else {
+        if (t >= q[3]) pill = '<span class="pill g">Meets the day\u2019s floor</span>';
+        else if (t >= q[4]) pill = '<span class="pill a">Meets the meal floor only</span>';
+        else pill = '<span class="pill a">Below the meal floor</span>';
+      }
+      total = (q[2]==="kcal" ? fmt1(t)+" kcal" : fmt1(t)+" "+q[2]);
+      html += '<div class="qrow"><span class="qn">'+q[0]+'</span>'+
+        '<span class="qt">'+total+'<small>'+pc+'% of the daily '+(q[5]==="floor"?"floor":"quota")+'</small></span>'+
+        '<span>'+pill+'</span></div>';
+    });
+    document.getElementById("quotaRows").innerHTML = html;
+    document.getElementById("quotaMoney").innerHTML =
+      "You pay <span class='money'>"+money(3*n)+"</span> · usual value <span class='money'>"+money(7*n)+"</span> · you save <span class='money'>"+money(4*n)+"</span> · value per $1 spent: <span class='money'>$2.33</span> — <b>the same at any quantity</b>. More is just more, not better value.";
+    document.getElementById("quotaVerdict").innerHTML = VERDICTS[n];
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-n")===n)); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ n = +b.getAttribute("data-n"); render(); });
+  });
+  document.getElementById("brekFill").addEventListener("change", render);
   render();
 })();
 
