@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Fast Food Health &amp; Value — NEX + The Woodleigh Mall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f2; --surface:#ffffff; --surface2:#eef1ea; --ink:#17211a; --ink2:#4a574d;
+    --line:#d8ded2; --line2:#c3ccba;
+    --green:#1c7a3f; --green-soft:#dcefe0;
+    --amber:#a86a00; --amber-soft:#f7ead0;
+    --red:#b3352b; --red-soft:#f8e0dc;
+    --accent:#0f5c46; --accent-ink:#ffffff;
+    --chip:#e7ece1;
+    --shadow:0 1px 2px rgba(20,35,25,.06),0 8px 24px rgba(20,35,25,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --surface:#181d17; --surface2:#1f261e; --ink:#e8ede4; --ink2:#a9b5a4;
+      --line:#2c352b; --line2:#3a4638;
+      --green:#4cc273; --green-soft:#1d3325;
+      --amber:#e0a83c; --amber-soft:#3a2e14;
+      --red:#ef7a6d; --red-soft:#3d201c;
+      --accent:#2ea87e; --accent-ink:#0b1512;
+      --chip:#232b21;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  main{max-width:1120px;margin:0 auto;padding:0 18px 90px}
+  h1,h2,h3{line-height:1.12;margin:0}
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0}
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .sec{margin-top:64px}
+  .sec-head{margin-bottom:18px}
+  .sec-head p{color:var(--ink2);margin-top:8px;max-width:72ch}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+  /* sticky nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .inner{max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap}
+  nav.toc a{color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+  nav.toc a:hover{background:var(--surface2);color:var(--ink)}
+
+  /* hero */
+  .hero{padding:44px 0 8px}
+  .hero .where{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .tag{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);
+    border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+  .tag b{color:var(--ink)}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em;max-width:16ch}
+  .hero h1 .no{color:var(--red)}
+  .hero .lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);margin-top:16px;max-width:68ch}
+  .hero .lede b{color:var(--ink)}
+  .verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .verdict{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .verdict .vlabel{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .verdict .vbig{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+  .verdict .vsub{font-size:14px;color:var(--ink2);margin-top:4px}
+  .verdict.win{border-color:var(--green)}
+  .verdict.win .vbig{color:var(--green)}
+  .verdict.bad .vbig{color:var(--red)}
+  @media (max-width:760px){.verdict-grid{grid-template-columns:1fr}}
+
+  /* score bars / leaderboard */
+  .board{display:flex;flex-direction:column;gap:10px}
+  .meal{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .meal-top{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 18px}
+  .rank{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--ink2);text-align:center}
+  .meal-name{font-weight:800;font-size:18px}
+  .meal-order{color:var(--ink2);font-size:14px;margin-top:2px}
+  .scorebox{text-align:right}
+  .score{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;line-height:1}
+  .score small{font-size:13px;color:var(--ink2)}
+  .score.g{color:var(--green)} .score.a{color:var(--amber)} .score.r{color:var(--red)}
+  .bar{height:8px;background:var(--surface2);border-radius:99px;margin:0 18px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .bar i.g{background:var(--green)} .bar i.a{background:var(--amber)} .bar i.r{background:var(--red)}
+  .stats{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 18px 4px;font-family:"IBM Plex Mono",monospace;font-size:13.5px}
+  .stats span b{font-weight:600}
+  .stats .na{color:var(--ink2)}
+  .sodflag{color:var(--red);font-weight:600}
+  .meal details{border-top:1px solid var(--line);margin-top:10px}
+  .meal summary{cursor:pointer;padding:12px 18px;font-weight:600;font-size:14px;color:var(--accent);list-style:none;min-height:44px;display:flex;align-items:center}
+  .meal summary::-webkit-details-marker{display:none}
+  .meal summary::after{content:"+";margin-left:auto;font-size:18px}
+  .meal details[open ] summary::after{content:"–"}
+  .detail-body{padding:0 18px 18px}
+  table.items{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.items th,table.items td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:"IBM Plex Mono",monospace}
+  table.items th:first-child,table.items td:first-child{text-align:left;font-family:"Archivo",sans-serif}
+  table.items th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .note{font-size:13.5px;color:var(--ink2);margin-top:10px}
+  .note b{color:var(--ink)}
+  .src{font-size:12.5px;color:var(--ink2);font-style:italic;margin-top:6px}
+  @media (max-width:640px){
+    .meal-top{grid-template-columns:32px 1fr auto;padding:14px}
+    .score{font-size:24px}
+    table.items th:nth-child(4),table.items td:nth-child(4),
+    table.items th:nth-child(6),table.items td:nth-child(6){display:none}
+  }
+
+  /* generic tables */
+  .tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table.data{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+  table.data th,table.data td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.data th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:var(--surface2)}
+  table.data td.num,table.data th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+  table.data tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+  .pill.g{background:var(--green-soft);color:var(--green)}
+  .pill.a{background:var(--amber-soft);color:var(--amber)}
+  .pill.r{background:var(--red-soft);color:var(--red)}
+  .pill.n{background:var(--chip);color:var(--ink2)}
+
+  /* tools */
+  .tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px}
+  .tool h3{margin-bottom:6px}
+  .tool .sub{color:var(--ink2);font-size:14.5px;margin-bottom:16px}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
+  @media (max-width:700px){.vs{grid-template-columns:1fr}.vs .vsbadge{justify-self:center}}
+  .vsbadge{align-self:center;font-weight:900;font-size:15px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 14px}
+  select,input[type="number"]{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+  label.fl{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+  .vs-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface2)}
+  .vs-card .brand{font-weight:800;font-size:17px}
+  .vs-rows{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+  .vs-row{display:grid;grid-template-columns:86px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+  .vs-row .k{color:var(--ink2);font-weight:600}
+  .vs-row .track{height:10px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .vs-row .track i{display:block;height:100%;background:var(--accent)}
+  .vs-row .track i.warn{background:var(--red)}
+  .vs-row .v{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
+  .vs-verdict{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--green-soft);font-size:15px}
+  .vs-verdict b{font-weight:800}
+
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:760px){.calc-grid{grid-template-columns:1fr}}
+  .slider-row{margin-bottom:14px}
+  .slider-row .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px}
+  .slider-row .lab output{font-family:"IBM Plex Mono",monospace}
+  input[type="range"]{width:100%;accent-color:var(--accent);min-height:32px}
+  .bigscore{font-family:"IBM Plex Mono",monospace;font-size:64px;font-weight:600;line-height:1}
+  .formula{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7}
+  .breakdown{font-family:"IBM Plex Mono",monospace;font-size:13.5px;margin-top:12px;color:var(--ink2);line-height:1.8}
+  .breakdown b{color:var(--ink)}
+
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:10px;
+    padding:10px 16px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;min-height:44px}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .result-line{margin-top:16px;font-size:16px}
+  .result-line .money{font-family:"IBM Plex Mono",monospace;font-weight:600}
+
+  /* sodium chart */
+  .sodrow{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin-bottom:9px;font-size:14px}
+  .sodrow .nm{font-weight:600}
+  .sodrow .track{height:16px;background:var(--surface2);border-radius:6px;overflow:hidden;position:relative}
+  .sodrow .track i{display:block;height:100%;background:var(--amber)}
+  .sodrow .track i.over{background:var(--red)}
+  .sodrow .track i.ok{background:var(--green)}
+  .sodrow .pc{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
+  @media (max-width:560px){.sodrow{grid-template-columns:104px 1fr 62px;font-size:13px}}
+
+  .callout{border:1px solid var(--amber);background:var(--amber-soft);border-radius:14px;padding:16px 18px;font-size:15px}
+  .callout b{font-weight:800}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin-bottom:8px}
+  .card p,.card li{font-size:14.5px;color:var(--ink2)}
+  .card p b,.card li b{color:var(--ink)}
+  ul.tight{margin:8px 0 0;padding-left:20px}
+  ul.tight li{margin-bottom:5px}
+  .price-big{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600}
+  .crossline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink2);font-size:13.5px}
+  footer p{margin-bottom:8px;max-width:78ch}
+  .halal{font-size:12px;font-weight:700}
+  tr.plat-focus td{background:var(--green-soft)}
+  .plat-controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.plat-controls{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .gyg-check-grid,.calc-inputs{grid-template-columns:1fr !important}
+    /* Wide tables become stacked cards — no sideways scrolling */
+    .tblwrap{overflow-x:visible}
+    table.data{min-width:0;font-size:14px}
+    table.data thead{display:none}
+    table.data tbody tr{display:block;padding:10px 2px;border-bottom:2px solid var(--line2)}
+    table.data tbody tr:last-child{border-bottom:none}
+    table.data td{display:block;border-bottom:none;padding:3px 14px}
+    table.data td.num{text-align:left}
+    table.data td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:1px}
+    table.data td[colspan]::before{content:none}
+  }
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections">
+  <div class="inner">
+    <a href="#verdict">Verdict</a>
+    <a href="#leaderboard">Healthiest meals</a>
+    <a href="#macros">Macros</a>
+    <a href="#rankings">Macro/micro rankings</a>
+    <a href="#compare">Head-to-head</a>
+    <a href="#score">The score</a>
+    <a href="#allbrands">All 30 brands</a>
+    <a href="#combos">Standard combos</a>
+    <a href="#gyg">GYG value</a>
+    <a href="#cost">Cost analysis</a>
+    <a href="#crossover">When fast food stops being cheap</a>
+    <a href="#platters">McDonald's Platters</a>
+    <a href="#roi">Health ROI</a>
+    <a href="#caveats">Caveats</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ HERO / VERDICT ============ -->
+  <section class="hero" id="verdict">
+    <div class="where">
+      <span class="tag">Fixed location: <b>NEX, Serangoon</b> + <b>The Woodleigh Mall</b> — one MRT stop apart</span>
+      <span class="tag"><b>30</b> quick-service brands compared</span>
+      <span class="tag">Prices &amp; offers checked <b>1–3 Dec 2026</b></span>
+    </div>
+    <h1>Is GYG the healthiest fast food? <span class="no">No.</span></h1>
+    <p class="lede">Measured properly — a real meal of <b>main + side + drink</b>, with the healthiest swaps at every brand — GYG's best meal scores <b>55.2 out of 100</b> and ranks <b>8th of the only 9 brands that publish enough nutrition to score at all</b>. Its problem is sodium and price: even the healthiest GYG meal carries <b>1,576&nbsp;mg of sodium</b> (79% of the HPB daily guidance) and costs $13.90. The winner is not a salad bar — it's McDonald's.</p>
+    <div class="verdict-grid">
+      <div class="verdict win">
+        <div class="vlabel">Healthiest meal</div>
+        <div class="vbig">McDonald's — 94.7</div>
+        <div class="vsub">Filet-O-Fish Eat Light meal: salad instead of fries, water instead of soft drink. 351 kcal, 572 mg sodium, <b>$5.50</b>.</div>
+      </div>
+      <div class="verdict win">
+        <div class="vlabel">Best value for health</div>
+        <div class="vbig">McDonald's — 17.2 pts/$</div>
+        <div class="vsub">Health-score points per $1. Runner-up: Jollibee at 12.1, then Subway at 9.8. GYG manages just 4.0.</div>
+      </div>
+      <div class="verdict bad">
+        <div class="vlabel">GYG's ranking</div>
+        <div class="vbig">8th of 9 scored</div>
+        <div class="vsub">A regular GYG bowl alone is 1,700 mg of sodium before any side. Only Popeyes' healthiest meal scores worse.</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px"><b>The bigger finding:</b> only 9 of the 30 brands at this location publish usable nutrition. For the other 21, "healthiest" can only be judged by description — steamed over fried, less sauce, more vegetables, water — never by numbers. Their best meals are in <a href="#allbrands">All 30 brands</a> below.</p>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="sec" id="leaderboard">
+    <div class="sec-head">
+      <div class="kicker">Head-to-head</div>
+      <h2>The healthiest meal at each brand that can be scored</h2>
+      <p>Every meal below is a genuine meal — main, side and drink — built with exact swaps: fries swapped for salad or corn, soft drinks swapped for water or Coke Zero, sauces removed, grilled instead of fried where the menu allows. Tap a meal to see the item-by-item breakdown. Scores use one transparent formula for every brand (<a href="#score">how it works</a>).</p>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="note" style="margin-top:14px"><b>Read the calories and protein next to the score.</b> The score rewards lighter meals: McDonald's winning meal has only 16 g of protein — the lowest of any scored meal — and 351 kcal is a small lunch. Sodium reference: HPB guidance is 2,000 mg per day.</p>
+  </section>
+
+  <!-- ============ MACROS HEAD-TO-HEAD ============ -->
+  <section class="sec" id="macros">
+    <div class="sec-head">
+      <div class="kicker">Head-to-head · Macronutrients</div>
+      <h2>Macros side by side: all 9 scored meals</h2>
+      <p>The health score is one number; this table is the meal underneath it. All figures are the healthiest-meal totals from the leaderboard. <b>Carbohydrate grams were never collected for any meal, so there is no carbs column</b> — it is not estimated from calories. Blank cells (shown as —) are unpublished, not zero.</p>
+    </div>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Meal</th><th class="num">kcal</th><th class="num">Protein</th><th class="num">Fat</th><th class="num">Sat fat</th><th class="num">Sugar</th><th class="num">Fibre</th><th class="num">Sodium</th><th class="num">Score</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Meal"><b>McDonald's</b> — Filet-O-Fish Eat Light</td><td class="num" data-label="kcal">351</td><td class="num" data-label="Protein">16 g</td><td class="num" data-label="Fat">13 g</td><td class="num" data-label="Sat fat">~5 g</td><td class="num" data-label="Sugar">—</td><td class="num" data-label="Fibre">2 g</td><td class="num" data-label="Sodium">572 mg</td><td class="num" data-label="Score"><b>94.7</b></td></tr>
+          <tr><td data-label="Meal"><b>KFC</b> — OR Thigh + Corn Cup + Coke Zero</td><td class="num" data-label="kcal">357</td><td class="num" data-label="Protein">27.2 g</td><td class="num" data-label="Fat">—</td><td class="num" data-label="Sat fat">—</td><td class="num" data-label="Sugar">—</td><td class="num" data-label="Fibre">—</td><td class="num" data-label="Sodium">880 mg</td><td class="num" data-label="Score"><b>88.0</b></td></tr>
+          <tr><td data-label="Meal"><b>Jollibee</b> — 1pc Chickenjoy + rice + water</td><td class="num" data-label="kcal">490</td><td class="num" data-label="Protein">27.5 g</td><td class="num" data-label="Fat">21 g</td><td class="num" data-label="Sat fat">5 g</td><td class="num" data-label="Sugar">0 g</td><td class="num" data-label="Fibre">1 g</td><td class="num" data-label="Sodium">335 mg</td><td class="num" data-label="Score"><b>83.9</b></td></tr>
+          <tr><td data-label="Meal"><b>Texas Chicken</b> — 3pc Tenders + mash + water</td><td class="num" data-label="kcal">380</td><td class="num" data-label="Protein">26 g</td><td class="num" data-label="Fat">13 g</td><td class="num" data-label="Sat fat">3 g</td><td class="num" data-label="Sugar">2 g</td><td class="num" data-label="Fibre">5 g</td><td class="num" data-label="Sodium">1,571 mg</td><td class="num" data-label="Score"><b>83.9</b></td></tr>
+          <tr><td data-label="Meal"><b>Wingstop</b> — 6pc Plain wings + corn + water</td><td class="num" data-label="kcal">740</td><td class="num" data-label="Protein">66 g</td><td class="num" data-label="Fat">39 g</td><td class="num" data-label="Sat fat">—</td><td class="num" data-label="Sugar">—</td><td class="num" data-label="Fibre">—</td><td class="num" data-label="Sodium">480 mg</td><td class="num" data-label="Score"><b>77.5*</b></td></tr>
+          <tr><td data-label="Meal"><b>Stuff'd</b> — Beef Birria Kebab + edamame + water</td><td class="num" data-label="kcal">437</td><td class="num" data-label="Protein">22.2 g</td><td class="num" data-label="Fat">17.9 g</td><td class="num" data-label="Sat fat">7.0 g</td><td class="num" data-label="Sugar">7.1 g</td><td class="num" data-label="Fibre">7.0 g</td><td class="num" data-label="Sodium">1,318 mg</td><td class="num" data-label="Score"><b>73.3</b></td></tr>
+          <tr><td data-label="Meal"><b>Subway</b> — Chicken Delite + cookie + water</td><td class="num" data-label="kcal">504</td><td class="num" data-label="Protein">29.1 g</td><td class="num" data-label="Fat">12.8 g</td><td class="num" data-label="Sat fat">6.1 g</td><td class="num" data-label="Sugar">24.9 g</td><td class="num" data-label="Fibre">3.3 g</td><td class="num" data-label="Sodium">872 mg</td><td class="num" data-label="Score"><b>66.8</b></td></tr>
+          <tr><td data-label="Meal"><b>GYG</b> — Mini Bowl + Street Corn + water</td><td class="num" data-label="kcal">585</td><td class="num" data-label="Protein">29.5 g</td><td class="num" data-label="Fat">20.6 g</td><td class="num" data-label="Sat fat">7.5 g</td><td class="num" data-label="Sugar">5.0 g</td><td class="num" data-label="Fibre">6.3 g</td><td class="num" data-label="Sodium">1,576 mg</td><td class="num" data-label="Score"><b>55.2</b></td></tr>
+          <tr><td data-label="Meal"><b>Popeyes</b> — 3pc Tenders + coleslaw + water</td><td class="num" data-label="kcal">550</td><td class="num" data-label="Protein">36 g</td><td class="num" data-label="Fat">31 g</td><td class="num" data-label="Sat fat">11 g</td><td class="num" data-label="Sugar">10 g</td><td class="num" data-label="Fibre">3 g</td><td class="num" data-label="Sodium">1,910 mg</td><td class="num" data-label="Score"><b>42.5</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px"><b>Why the blanks:</b> KFC publishes no sugar or fibre for food (and no total fat once the Corn Cup is included); Wingstop publishes no saturated fat, sugar or fibre; McDonald's publishes no sugar. McDonald's sat fat (~5 g) is the Filet-O-Fish only, estimated. Jollibee's figures are the drumstick/thigh midpoint. * Wingstop's score is fragile — see <a href="#caveats">Caveats</a>.</p>
+
+    <h3 style="margin:26px 0 10px">What the table shows that the score hides</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>Protein — Wingstop is in a different league</h3>
+        <p style="margin-top:6px">Wingstop has <b>66 g protein</b> (8.9 g per 100 kcal) — but at 740 kcal it is a big meal, not a light one. After Wingstop, Popeyes (36 g) leads, then GYG and Subway (~29 g). <b>McDonald's has the least protein of any scored meal (16 g, 4.6 g per 100 kcal)</b> — the score's blind spot: best score, poorest macros.</p>
+        <p style="margin-top:8px"><b>Protein per dollar:</b> Wingstop 5.59 g/$, Subway 4.28, Jollibee 3.96, McDonald's 2.91, KFC 2.40, Popeyes 2.14, GYG 2.12, Texas 1.93, Stuff'd 1.55. If protein per dollar is the goal, Wingstop and Subway beat McDonald's — the health-score ranking and the protein ranking are different rankings.</p>
+      </div>
+      <div class="card">
+        <h3>Fat, sugar, fibre &amp; sodium</h3>
+        <ul class="tight">
+          <li><b>Fat:</b> Subway (12.8 g) and McDonald's / Texas (13 g) are the lightest; Popeyes (31 g) and Wingstop (39 g) the heaviest. Saturated fat is worst at Popeyes (11 g).</li>
+          <li><b>Sugar:</b> Subway's 24.9 g is almost all the cookie (15.8 g of it); without the cookie the sub alone would score ~76.8. Every other meal is ≤10 g.</li>
+          <li><b>Fibre:</b> Stuff'd (7.0 g) and GYG (6.3 g) lead; McDonald's (2 g) and Jollibee (1 g) trail.</li>
+          <li><b>Sodium:</b> Jollibee (335 mg) is the lowest-sodium meal in the comparison, then Wingstop (480 mg) and McDonald's (572 mg). Popeyes (1,910 mg) is nearly the full HPB daily guidance in one meal; GYG and Texas are both ~1,570 mg.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MACRO / MICRO RANKINGS ============ -->
+  <section class="sec" id="rankings">
+    <div class="sec-head">
+      <div class="kicker">Head-to-head · Ranked three ways</div>
+      <h2>Macros, micros and overall nutrients — who wins each?</h2>
+      <p>Three separate rankings, because they measure different things. The macro and overall rankings are measured from the published figures above. <b>The micronutrient ranking is not measured at all</b> — none of the nine brands publishes vitamins or minerals for these meals, so a measured micro ranking is impossible; what follows for micros is an ingredient proxy, tiered broadly on purpose, and it says so wherever it is used.</p>
+    </div>
+
+    <h3 style="margin:6px 0 10px">1 · Macronutrients — measured: best meal for each dimension</h3>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Dimension (better direction)</th><th>Best</th><th class="num">Value</th><th>Runner-up</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Dimension"><b>Calories</b> (lower)</td><td data-label="Best">McDonald's</td><td class="num" data-label="Value">351 kcal</td><td data-label="Runner-up">KFC, 357 kcal</td></tr>
+          <tr><td data-label="Dimension"><b>Protein per 100 kcal</b> (higher)</td><td data-label="Best">Wingstop</td><td class="num" data-label="Value">8.9 g</td><td data-label="Runner-up">KFC, 7.6 g</td></tr>
+          <tr><td data-label="Dimension"><b>Protein, absolute</b> (higher)</td><td data-label="Best">Wingstop</td><td class="num" data-label="Value">66 g</td><td data-label="Runner-up">Popeyes, 36 g</td></tr>
+          <tr><td data-label="Dimension"><b>Protein per $1</b> (higher)</td><td data-label="Best">Wingstop</td><td class="num" data-label="Value">5.59 g/$</td><td data-label="Runner-up">Subway, 4.28 g/$</td></tr>
+          <tr><td data-label="Dimension"><b>Total fat</b> (lower)</td><td data-label="Best">Subway</td><td class="num" data-label="Value">12.8 g</td><td data-label="Runner-up">McDonald's / Texas, 13 g</td></tr>
+          <tr><td data-label="Dimension"><b>Saturated fat</b> (lower)</td><td data-label="Best">Texas Chicken</td><td class="num" data-label="Value">3 g</td><td data-label="Runner-up">McDonald's / Jollibee, ~5 g</td></tr>
+          <tr><td data-label="Dimension"><b>Sugar</b> (lower)</td><td data-label="Best">Jollibee</td><td class="num" data-label="Value">0 g</td><td data-label="Runner-up">Texas, 2 g</td></tr>
+          <tr><td data-label="Dimension"><b>Fibre</b> (higher)</td><td data-label="Best">Stuff'd</td><td class="num" data-label="Value">7.0 g</td><td data-label="Runner-up">GYG, 6.3 g</td></tr>
+          <tr><td data-label="Dimension"><b>Sodium</b> (lower)</td><td data-label="Best">Jollibee</td><td class="num" data-label="Value">335 mg</td><td data-label="Runner-up">Wingstop, 480 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px"><b>Mean rank across all seven scored dimensions</b> (only dimensions with published data for that meal): Texas Chicken 3.14 (all 7 dimensions), McDonald's 3.83 (6), Jollibee 4.14, Subway 4.29, Stuff'd 4.43, Wingstop 5.00 (4), GYG 5.71, Popeyes 6.29. <b>KFC's mean rank of 3.00 is not a win — it is a missing-data artefact:</b> KFC is ranked on only 3 dimensions (calories, protein, sodium) because it publishes no fat, saturated fat, sugar or fibre, so the dimensions where it might score badly never count against it. <b>On complete data, Texas Chicken is the macro leader.</b></p>
+
+    <h3 style="margin:28px 0 10px">2 · Micronutrients — no published data; ingredient proxy only</h3>
+    <div class="callout" style="margin-bottom:14px"><b>There is no micronutrient data to rank.</b> None of the nine brands publishes vitamins or minerals for these meals — the only "vitamins/minerals" wording found in the research is marketing copy (e.g. Thunder Tea Rice's "rich source of vitamins" claim, with no figures). A measured micronutrient ranking is therefore impossible, and none is attempted. The tiers below count the distinct micronutrient-rich food groups in each meal — fresh vegetables, wholegrains, legumes, fish, red meat. That is a qualitative judgement about ingredients, not a nutrient measurement; the tiers are broad on purpose, because a strict 1–9 ranking would imply precision that does not exist.</div>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Tier</th><th>Meals</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Tier"><span class="pill g">Strong</span></td><td data-label="Meals"><b>Stuff'd, GYG, Subway, McDonald's</b></td><td data-label="Why">Stuff'd: beef + wholemeal tortilla + lettuce + edamame (4 groups — the most diverse plate in the nine). GYG: brown rice + chicken + corn + fresh veg. Subway: the most fresh vegetables of any meal (lettuce, tomato, cucumber, onion, peppers) + chicken. McDonald's: the only fish in the nine + a garden salad.</td></tr>
+          <tr><td data-label="Tier"><span class="pill a">Moderate</span></td><td data-label="Meals"><b>KFC, Texas Chicken, Wingstop, Popeyes</b></td><td data-label="Why">Chicken + one starchy vegetable (corn, mashed potato, coleslaw). Real food, narrow range.</td></tr>
+          <tr><td data-label="Tier"><span class="pill r">Weak</span></td><td data-label="Meals"><b>Jollibee</b></td><td data-label="Why">Chicken + white rice only — one micronutrient-rich group, and the rice is refined.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:28px 0 10px">3 · Overall nutrients — the health score</h3>
+    <p style="color:var(--ink2);max-width:76ch">The score (calories, sodium, saturated fat, sugar, protein and fibre combined) is the only overall nutrient measure available: <b>McDonald's 94.7</b>, KFC 88.0, Jollibee 83.9, Texas Chicken 83.9, Wingstop 77.5*, Stuff'd 73.3, Subway 66.8, GYG 55.2, Popeyes 42.5. (* Wingstop's is fragile — see <a href="#caveats">Caveats</a>.)</p>
+
+    <h3 style="margin:28px 0 10px">Combined proxy across all three</h3>
+    <p style="color:var(--ink2);max-width:76ch;margin-bottom:14px">The average of the three category positions: macro mean rank; micro tier mid-rank (Strong 2.5, Moderate 6.5, Weak 9); and overall score rank. <b>Illustrative only</b> — the middle order is fragile to the micro tiering, and KFC's macro position is flattered by missing data.</p>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th class="num">Combined</th><th>Meal</th><th class="num">Macro mean rank</th><th>Micro tier</th><th class="num">Overall (score)</th></tr></thead>
+        <tbody>
+          <tr><td class="num" data-label="Combined"><b>1</b></td><td data-label="Meal"><b>McDonald's</b></td><td class="num" data-label="Macro mean rank">3.83</td><td data-label="Micro tier">Strong</td><td class="num" data-label="Overall (score)">1 — 94.7</td></tr>
+          <tr><td class="num" data-label="Combined"><b>2</b></td><td data-label="Meal"><b>KFC</b></td><td class="num" data-label="Macro mean rank">3.00*</td><td data-label="Micro tier">Moderate</td><td class="num" data-label="Overall (score)">2 — 88.0</td></tr>
+          <tr><td class="num" data-label="Combined"><b>3</b></td><td data-label="Meal"><b>Stuff'd</b></td><td class="num" data-label="Macro mean rank">4.43</td><td data-label="Micro tier">Strong</td><td class="num" data-label="Overall (score)">6 — 73.3</td></tr>
+          <tr><td class="num" data-label="Combined"><b>4</b></td><td data-label="Meal"><b>Texas Chicken</b></td><td class="num" data-label="Macro mean rank">3.14</td><td data-label="Micro tier">Moderate</td><td class="num" data-label="Overall (score)">4 — 83.9</td></tr>
+          <tr><td class="num" data-label="Combined"><b>5</b></td><td data-label="Meal"><b>Subway</b></td><td class="num" data-label="Macro mean rank">4.29</td><td data-label="Micro tier">Strong</td><td class="num" data-label="Overall (score)">7 — 66.8</td></tr>
+          <tr><td class="num" data-label="Combined"><b>6</b></td><td data-label="Meal"><b>Jollibee</b></td><td class="num" data-label="Macro mean rank">4.14</td><td data-label="Micro tier">Weak</td><td class="num" data-label="Overall (score)">3 — 83.9</td></tr>
+          <tr><td class="num" data-label="Combined"><b>7</b></td><td data-label="Meal"><b>GYG</b></td><td class="num" data-label="Macro mean rank">5.71</td><td data-label="Micro tier">Strong</td><td class="num" data-label="Overall (score)">8 — 55.2</td></tr>
+          <tr><td class="num" data-label="Combined"><b>8</b></td><td data-label="Meal"><b>Wingstop</b></td><td class="num" data-label="Macro mean rank">5.00</td><td data-label="Micro tier">Moderate</td><td class="num" data-label="Overall (score)">5 — 77.5</td></tr>
+          <tr><td class="num" data-label="Combined"><b>9</b></td><td data-label="Meal"><b>Popeyes</b></td><td class="num" data-label="Macro mean rank">6.29</td><td data-label="Micro tier">Moderate</td><td class="num" data-label="Overall (score)">9 — 42.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">* KFC's macro mean rank is the missing-data artefact noted above — it is ranked on only 3 of the 7 dimensions.</p>
+    <div class="card" style="margin-top:14px">
+      <h3>What is robust in this</h3>
+      <ul class="tight">
+        <li><b>McDonald's is #1 overall</b> — best score, strong micro tier, decent macros — but remember <a href="#roi">Caveat 3</a>: its macros are the poorest on protein and fibre.</li>
+        <li><b>Popeyes is last on all three</b> — macros, micro tier and overall score.</li>
+        <li><b>GYG is bottom-half on all three</b> despite the best-quality ingredients, because sodium sinks its score and its macros are mid-pack.</li>
+        <li><b>Stuff'd jumps to #3</b> on the combined proxy because it is the only meal that is strong on micros <i>and</i> leads on fibre.</li>
+        <li><b>Jollibee falls to #6</b> because its micro tier is weak, even though its score is joint-third.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE TOOL ============ -->
+  <section class="sec" id="compare">
+    <div class="sec-head">
+      <div class="kicker">Tool</div>
+      <h2>Head-to-head: pick any two</h2>
+      <p>Compare the healthiest meals from any two of the nine scorable brands, nutrient by nutrient.</p>
+    </div>
+    <div class="tool">
+      <div class="vs">
+        <div>
+          <label class="fl" for="cmpA">Meal A</label>
+          <select id="cmpA"></select>
+          <div class="vs-card" id="cardA" style="margin-top:12px"></div>
+        </div>
+        <div class="vsbadge">VS</div>
+        <div>
+          <label class="fl" for="cmpB">Meal B</label>
+          <select id="cmpB"></select>
+          <div class="vs-card" id="cardB" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="vs-verdict" id="cmpVerdict"></div>
+    </div>
+  </section>
+
+  <!-- ============ SCORE EXPLAINER + CALCULATOR ============ -->
+  <section class="sec" id="score">
+    <div class="sec-head">
+      <div class="kicker">Method</div>
+      <h2>How the health score works</h2>
+      <p>One formula, applied identically to every meal. The reference points — 350 kcal and 500 mg sodium — are a small lunch and a quarter of the HPB 2,000 mg/day sodium guidance.</p>
+    </div>
+    <div class="formula">Score = 100 − (kcal over 350) ÷ 10 − (sodium over 500 mg) ÷ 60 − (sat fat g) × 2 − (sugar g) × 0.4 + (protein g) × 0.25 + (fibre g) × 1.0 &nbsp;·&nbsp; floored at 0</div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Rules that keep it honest</h3>
+        <ul class="tight">
+          <li><b>Meal floor:</b> a meal must reach ~350 kcal to count. Stuff'd's Smoked Salmon Daily Bowl (276 kcal, would score 88.4) is a light lunch, not a meal — it's noted, not ranked.</li>
+          <li><b>Missing data scores as 0 — and is flagged.</b> McDonald's and KFC publish no sugar; Wingstop publishes no saturated fat, sugar or fibre. That flatters those meals, and the flags say so.</li>
+          <li><b>Non-Singapore nutrition is labelled, never silently swapped in.</b> GYG uses Australia's official guide; Popeyes, Wingstop and Jollibee use US guides; Texas Chicken uses Church's (US) 2025 guide. Recipes and serve sizes can differ here.</li>
+          <li>Dropping sugar from the formula entirely doesn't change the ranking order — except Wingstop, whose rank depends entirely on its unpublished saturated fat.</li>
+        </ul>
+      </div>
+      <div class="tool" style="box-shadow:none">
+        <h3>Try it: score any meal</h3>
+        <p class="sub">Drag the sliders to the numbers on any nutrition label and watch the score move.</p>
+        <div class="calc-grid" style="grid-template-columns:1fr">
+          <div id="sliders"></div>
+          <div>
+            <div class="bigscore" id="calcScore">100.0</div>
+            <div class="breakdown" id="calcBreak"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SODIUM ============ -->
+  <section class="sec" id="sodium">
+    <div class="sec-head">
+      <div class="kicker">The real problem</div>
+      <h2>Sodium is the story — not calories</h2>
+      <p>Share of the HPB 2,000 mg daily sodium guidance in a single meal. Even most "healthiest" meals blow past a third of the day; three blow past three-quarters. Standard combos are worse — a regular GYG burrito meal is 122% of the whole day in one sitting.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">Healthiest meals</h3>
+      <div id="sodHealthy"></div>
+      <h3 style="margin:22px 0 14px">Standard combos, for contrast</h3>
+      <div id="sodStandard"></div>
+    </div>
+  </section>
+  <!-- ============ ALL 30 BRANDS ============ -->
+  <section class="sec" id="allbrands">
+    <div class="sec-head">
+      <div class="kicker">The full location</div>
+      <h2>All 30 quick-service brands at NEX + Woodleigh</h2>
+      <p>No single Singapore mall has all nine brands originally asked about: NEX holds 7 of 9 (GYG, McDonald's, KFC, Burger King, 4Fingers, Stuff'd, Subway); Popeyes and Wingstop are at The Woodleigh Mall, one MRT stop away (Serangoon NE12 → Woodleigh NE11). So the fixed location is the pair — 16 brands at NEX, 18 at Woodleigh, 4 at both. The closest single mall is VivoCity with 6 of 9 — GYG (#B2-33A/B), McDonald's (#B2-44), KFC (#B2-32), Burger King (#02-80), 4Fingers (#02-120) and Stuff'd (#B2-K18) — missing only Popeyes (not on Popeyes' own official locations list and not in the mall directory), Wingstop (permanently closed at #02-143) and Subway (closed; unit #B2-31 is now Gong Yuan Ma La Tang). Other malls tested: Bugis Junction, Suntec City, Funan and Tampines Mall hold 5 of 9 each; ION Orchard 2.</p>
+    </div>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Brand</th><th>NEX</th><th>The Woodleigh Mall</th><th>Format</th><th>Scored?</th></tr></thead>
+        <tbody id="brandRows"></tbody>
+      </table>
+    </div>
+    <p class="note">⚠️ <b>Yew Kee at NEX #B1-46A is not independently confirmed</b> — the Woodleigh #B1-04 outlet is the verified one, and Yew Kee prices here are Woodleigh/other-outlet prices, single-sourced. <b>Not at either mall:</b> Shake Shack, Long John Silver's, Carl's Jr, Five Guys, Fatburger (still trading at KINEX, Cineleisure and Star Vista, just not here) and Pizza Hut (the NEX outlet is permanently closed). <b>Bingz at NEX is unresolved</b> — listed as permanently closed, but an ACRA record from 16 Nov 2026 still shows the company live; not counted. Excluded as not quick-service: Saizeriya, Pepper Lunch, COLLIN'S, Ramen Kiou and other table-service restaurants — they appear in the <a href="#crossover">restaurant crossover</a> instead; also Old Chang Kee (snack chain, no meal format), Monster Curry, Genki Sushi and the food-court stalls.</p>
+
+    <h3 style="margin:30px 0 6px">The 21 brands that can't be scored — healthiest meal by description</h3>
+    <p style="color:var(--ink2);max-width:72ch;margin-bottom:14px">No nutrition totals exist for these brands — not in Singapore, and in most cases not anywhere. No score is given; each meal is the healthiest realistic version by ingredients, cooking method and customisation. Halal status is shown only where a source states it; "—" means not established in this research, not "not halal".</p>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Brand</th><th>Healthiest meal (main + side + drink)</th><th class="num">Price</th><th>Halal</th></tr></thead>
+        <tbody id="unscoredRows"></tbody>
+      </table>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="callout"><b>Near-miss:</b> MOS Burger's Wedge Salad Burger — Teriyaki Chicken in a lettuce wedge instead of a bun — is <b>186 kcal / 15 g protein</b>, the lowest-calorie healthy main found anywhere in the 30 brands. The meal can't be scored (salad and drink unpublished), and at $11.15 it costs more than MOS's own standard set ($9.00) — the salad swap loses the set discount.</div>
+      <div class="callout"><b>Near-miss:</b> The Soup Spoon's Tokyo Chicken Stew is 71 kcal per 250 g with 7 g protein — the lightest soup found — but the bowl weight is unpublished, so no meal total exists. The full meal is $18.10, the most expensive healthiest meal in the whole comparison.</div>
+    </div>
+    <p class="note" style="margin-top:12px"><b>The "healthy costs more" pattern:</b> at MOS Burger and Texas Chicken the healthy meal costs more than the standard set because the swaps lose the bundle discount. GYG is the exception — its cheapest full meal (the $9.90 Mini Meal) is also its healthiest format.</p>
+  </section>
+
+  <!-- ============ STANDARD COMBOS ============ -->
+  <section class="sec" id="combos">
+    <div class="sec-head">
+      <div class="kicker">Reality check</div>
+      <h2>What a normal order looks like</h2>
+      <p>The standard combo at each brand — what you get if you order the default meal with no swaps. The gap between this table and the leaderboard is the value of the swaps, and it's biggest at GYG, Wingstop and Jollibee.</p>
+    </div>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Brand</th><th>Standard combo</th><th class="num">Price</th><th>Nutrition (where published)</th></tr></thead>
+        <tbody id="comboRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ GYG VALUE ============ -->
+  <section class="sec" id="gyg">
+    <div class="sec-head">
+      <div class="kicker">GYG deep dive</div>
+      <h2>GYG value: à la carte vs combo vs offers</h2>
+      <p>GYG Singapore publishes no prices and no Singapore nutrition on its official site (its nutrition page is only an allergen statement). Prices below are delivery-listing prices (foodpanda/GrabFood) unless marked counter — counter prices run ~$1–2 lower. Nutrition is GYG Australia's official March 2026 guide.</p>
+    </div>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Option</th><th class="num">Price</th><th>Contents</th><th>Saving vs à la carte</th></tr></thead>
+        <tbody>
+          <tr><td>Regular Burrito, grilled chicken (à la carte)</td><td class="num">$14.80 (D) / ~$13.50 (C)</td><td>Burrito only — no side, no drink</td><td>—</td></tr>
+          <tr><td>Regular Burrito + Regular Fries Meal</td><td class="num">$21.70 (D) / ~$19.40 (C)</td><td>Burrito + regular fries + soft drink</td><td>$3.10 (D) / $1.60 (C)</td></tr>
+          <tr><td>Regular Burrito + Small Fries Meal</td><td class="num">$19.70 (D) / ~$17.40 (C)</td><td>Burrito + small fries + soft drink</td><td>—</td></tr>
+          <tr><td>Mini Burrito/Bowl (à la carte)</td><td class="num">$10.30 (D) / $9.90 (C)</td><td>Mini only — no side, no drink</td><td>—</td></tr>
+          <tr><td><b>Mini Meal</b></td><td class="num"><b>$9.90</b></td><td>Mini (Burrito or Bowl) + side of choice (fries, corn chips or street corn)</td><td>$4.40 (D) / $3.00 (C) vs mini + small fries</td></tr>
+          <tr><td>Make-it-a-Meal, Regular Fries</td><td class="num">$6.90 (D) / $5.90 (C)</td><td>Regular fries + soft drink added to any item</td><td>$3.10 (D) / $1.60 (C) vs fries + drink à la carte</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">(D) = delivery-listing price, (C) = counter price. The Mini Meal is the cheapest full meal at GYG — and an anomaly: at $9.90 it's cheaper than a Mini alone at $10.30 (D), which suggests the $9.90 is a counter price while $10.30 is a delivery price. The official blog describes the Mini Meal as mini + side only; some aggregators describe it as mini + fries + soft drink. <b>Whether a drink is included is unresolved — don't assume it is.</b></p>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <div class="kicker">Monthly special · Sun 6 Dec 2026</div>
+        <h3 style="margin-top:6px">The $6 Mini — when is it actually cheaper?</h3>
+        <p style="margin-top:6px">Any Mini from the mini range for <b>$6.00</b>, from 10:30am on the 6th of the month. Normal price $10.30–$13.60 (D) / $9.90–$11.50 (C), so the saving is <b>$4.30–$7.60</b> (delivery basis). Dine-in/takeaway only, no delivery; no per-person limit found.</p>
+        <ul class="tight">
+          <li><b>Skip the side:</b> a $6 Mini alone beats the $9.90 Mini Meal by $3.90.</li>
+          <li><b>Add a side à la carte:</b> $6 + Small Fries $4.00 (D) = $10.00 — that's <b>$0.10 more</b> than the everyday Mini Meal. The Mini Meal wins.</li>
+          <li><b>Pick an expensive Mini:</b> Mini Nacho Fries $13.60 → save $7.60; Mini Cali $10.90 → save $4.90. The pricier the Mini, the better the deal.</li>
+        </ul>
+        <p style="margin-top:8px"><b>Verdict:</b> the $6 deal wins only on the 6th, only in person, and only if you skip the side or choose a premium Mini. For a Mini Burrito/Bowl <i>with</i> a side, the everyday $9.90 Mini Meal is better — even on the 6th.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Monthly breakfast · Thu 3 Dec 2026</div>
+        <h3 style="margin-top:6px">The $3 Brekkie Burrito — cheap, not light</h3>
+        <p style="margin-top:6px">Brekkie Burrito (scrambled eggs, hash brown, and Bacon / Chorizo / Sautéed Vegetables with Guacamole / Pulled Shiitake) for <b>$3.00</b>, usual price $7.00 — <b>save $4.00 (57%)</b>. Thursday 3 December 2026 only, until 10:30am. Counter or app, not delivery; app limit max 3 per member.</p>
+        <ul class="tight">
+          <li>It's a <b>single item, not a meal</b> — no side, no drink.</li>
+          <li>It's <b>not a healthy breakfast</b>: ~577–593 kcal with 1,080–1,340 mg sodium (AU figures). Bacon is the saltiest at 1,340 mg.</li>
+          <li><b>Outlet list conflicts:</b> the official T&amp;Cs exclude Suntec City, Pasir Ris Mall and others, but a 1 Dec 2026 listing names 20 stores including them — check your store before going.</li>
+        </ul>
+        <p style="margin-top:8px"><b>Verdict:</b> genuinely cheaper — but only on the morning of the 3rd, only before 10:30am, and only if a brekkie burrito is what you wanted.</p>
+      </div>
+    </div>
+
+    <div class="tool" style="margin-top:14px">
+      <h3>$6 special checker — is the deal worth it for your order?</h3>
+      <p class="sub">Pick your Mini and whether you want a side. Prices on the delivery-listing basis used in the research; the Mini Meal is $9.90 every day.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="gyg-check-grid">
+        <div>
+          <label class="fl" for="miniPick">Which Mini?</label>
+          <select id="miniPick">
+            <option value="10.30">Mini Burrito / Mini Bowl — $10.30 usual</option>
+            <option value="10.90">Mini Cali Burrito — $10.90 usual</option>
+            <option value="13.60">Mini Nacho Fries — $13.60 usual</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl">Add a side?</label>
+          <div class="seg" role="group" aria-label="Add a side">
+            <button type="button" id="sideNo" aria-pressed="true">No side</button>
+            <button type="button" id="sideYes" aria-pressed="false">Small Fries +$4.00</button>
+          </div>
+        </div>
+      </div>
+      <div class="result-line" id="gygCheckOut"></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Other live December offers at GYG</h3>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Offer</th><th>Terms</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>FREE Double Protein</td><td>17 Nov – 13 Dec 2026, GYG app only</td><td>Free protein upgrade on a burrito/bowl — a pure saving if you were ordering one anyway</td></tr>
+          <tr><td>Avery's Double Protein Meal — $17.80</td><td>Until 13 Dec 2026, app only. Regular Burrito or Bowl (Flame-Grilled Chicken &amp; Steak) + Regular Fries + Jalapeño Ketchup dip + CocoCoast drink</td><td>À la carte build $28.40 (D) → save ~$10.60; ~$25.70 (C) → save ~$7.90. Both estimates — drink/premium prices are aggregator-sourced</td></tr>
+          <tr><td>Kids Dine Free Sundays</td><td>App only</td><td>One free kids meal with an adult meal (terms on the app)</td></tr>
+          <tr><td>Free brown-rice upgrade — Mondays</td><td>Mondays from 10:30am, on Burrito or Bowl</td><td>Brown-rice upgrade normally $1.00 → save $1.00</td></tr>
+          <tr><td>Friends Fiesta / Family Fiesta — $19.90 / $34.90</td><td>Prices date from Sep 2024</td><td><b>Unreliable for Dec 2026</b> — not used anywhere in this comparison</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Bottom line on GYG value:</b> the everyday cheapest full meal is the <b>$9.90 Mini Meal</b>. The Regular Fries Meal "saves" $3.10 only if you wanted fries <i>and</i> a soft drink — water and no fries is cheaper still. And none of the offers changes GYG's health ranking: the offers mostly discount the heavier formats.</p>
+  </section>
+
+  <!-- ============ COST ANALYSIS ============ -->
+  <section class="sec" id="cost">
+    <div class="sec-head">
+      <div class="kicker">Cost analysis</div>
+      <h2>Cheapest healthy meals, and health per dollar</h2>
+      <p>Only meals with a complete all-in total (main + side + drink, all priced) are ranked. Incomplete totals are listed separately — they aren't comparable.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Most cost-effective healthy meal</h3>
+        <p style="margin-bottom:12px">Health-score points per $1, scorable meals only:</p>
+        <div id="ppdRows"></div>
+        <p style="margin-top:10px">If Jollibee's water isn't included in its Value Meal drink and the meal costs $8.90 instead, Jollibee falls to 9.4 points per $1 — just below Subway. McDonald's stays #1 either way: even at its $7.45 upper-bound price it's 12.7 points per $1. The point isn't that McDonald's is a health-food restaurant — it's that its lightest meal is a small, cheap meal.</p>
+      </div>
+      <div class="card">
+        <h3>Cheapest full meals anywhere at the location</h3>
+        <ul class="tight">
+          <li><b>$5.00 three-way tie:</b> McDonald's McChicken McSaver Meal · KFC $5 Real Deals (BBQ Tenders Burger Meal) · Burger King King's Value Meal — all with weekday/after-breakfast, no-delivery conditions.</li>
+          <li><b>$6.80:</b> EAT. Fishball Noodle Set · Subway Everyday Value Meal</li>
+          <li><b>$8.50:</b> Jollibee 1pc Chickenjoy + Jolly Spaghetti Value Meal</li>
+          <li><b>$9.00:</b> MOS Burger Set</li>
+          <li><b>$9.90:</b> GYG Mini Meal</li>
+          <li>Most expensive standard combos: GYG Regular Burrito + Regular Fries Meal <b>$21.70</b> (delivery); Time for Thai à la carte build $19.30.</li>
+        </ul>
+        <h3 style="margin-top:16px">Cheapest healthiest meals (complete totals)</h3>
+        <div id="cheapRows" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <p class="note"><b>Not ranked — incomplete or conditional totals:</b> Delibowl Express $4.98 for dishes only (rice charge and water price unknown) · Go-Ang $5.80++ plus water unknown ("++" adds service charge and GST) · Yew Kee $6.00 plus water unknown · Wok Hey $8.90 (sells no drink — water must be bought elsewhere) · Pasta Express $8.00 student meal (single source, not Woodleigh-confirmed, student-only) · US Pizza from $10.90 plus drink (drink price unpublished) · Eat 3 Bowls $13.40 excluding water.</p>
+  </section>
+
+  <!-- ============ CROSSOVER ============ -->
+  <section class="sec" id="crossover">
+    <div class="sec-head">
+      <div class="kicker">The worked example: McDonald's</div>
+      <h2>When is fast food no longer cheap?</h2>
+      <p>For the main menu, McDonald's Singapore still publishes no prices, so the Big Mac figures below are secondary listings (Nov 2026) and delivery listings. Breakfast is different now: the <a href="#platters">Platters prices in the next section</a> were read outlet-by-outlet from the My McDonald's app on 2–3 Dec 2026 — all 155 pricable outlets, NEX and The Woodleigh Mall included. Two things quietly destroy fast food's price advantage: where you buy it, and how it reaches you.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Same items, different outlets</h3>
+        <ul class="tight">
+          <li><b>In-store standard tier:</b> Big Mac Extra Value Meal $9.95 · Filet-O-Fish meal $7.45 · McChicken EVM $7.15.</li>
+          <li><b>Breakfast varies by outlet too — now measured:</b> a Breakfast Deluxe runs $6.70–$8.40 across the 155 app-priced outlets; NEX charges $7.65, or $10.00 as a Meal. Full table in <a href="#platters">Platters by outlet</a>.</li>
+          <li><b>Delivery listings differ by area:</b> downtown (Plaza Singapura / Boat Quay, Oct 2026) is pricier than the Suntec/Jewel tier — Big Mac $7.95 vs $7.60; Big Mac Meal $10.95 vs $10.15; medium Coke $5.05 vs $4.30. The airport is <b>not</b> the priciest outlet. The Suntec/Jewel figures may be a stale early-2026 snapshot.</li>
+          <li><b>Delivery vs dine-in:</b> meals cost +8–10% more, large fries +25.5%, a Coke +$1.85 — before fees.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>The solo delivered Big Mac Meal</h3>
+        <div class="crossline"><span class="price-big">$18.25</span><span>via McDelivery — <b>+83%</b> vs $9.95 in-store</span></div>
+        <div class="crossline" style="margin-top:6px"><span class="price-big">~$16.44</span><span>via foodpanda — <b>+65%</b></span></div>
+        <p style="margin-top:10px">McDelivery adds a <b>$4.80 flat surcharge</b>, a <b>$12 minimum order</b> and a <b>$2.50 small-order fee</b> (T&amp;Cs, 21 Aug 2026 — the FAQ still shows the older $10 minimum / $4.00 fee). A single delivered meal costs nearly double the in-store meal. Delivery only makes sense when the order is shared, so the fees spread across more food.</p>
+      </div>
+    </div>
+
+    <div class="tool" style="margin-top:14px">
+      <h3>Delivery delta calculator</h3>
+      <p class="sub">Uses the documented McDelivery fees: food marked up 9% (midpoint of the observed +8–10%), $4.80 surcharge, $2.50 small-order fee when the food subtotal is under the $12 minimum. Compare the per-person cost with a sit-down lunch at the same mall.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="calc-inputs">
+        <div>
+          <label class="fl" for="delMeal">In-store meal price ($)</label>
+          <input type="number" id="delMeal" value="9.95" min="1" max="60" step="0.05" />
+        </div>
+        <div>
+          <label class="fl" for="delCount">Meals in the order</label>
+          <input type="number" id="delCount" value="1" min="1" max="12" step="1" />
+        </div>
+      </div>
+      <div class="result-line" id="delOut"></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">The restaurant crossover at NEX</h3>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Restaurant (NEX)</th><th>Meal (main + drink, nett)</th><th class="num">Price</th><th>What you get for it</th></tr></thead>
+        <tbody>
+          <tr><td>Saizeriya (#01-61/62)</td><td>Weekday set lunch — 9 sets incl. Teriyaki Chicken / pasta + free-flow drinks</td><td class="num"><b>$9.00</b></td><td>Table service, real plates, free-flow drinks, 15–30 min dwell</td></tr>
+          <tr><td>Pepper Lunch</td><td>Weekday Lunch Set — Chicken Pepper Rice + drink + soup</td><td class="num">$14.27 ($11.90++)</td><td>Table service, soup included; the only MUIS halal-certified lunch-deal restaurant near NEX</td></tr>
+          <tr><td>Ramen Kiou (&amp;JOY, #B1-80)</td><td>Torotama KIOU Ramen (signature) + drink</td><td class="num">~$19.06–$21.50</td><td>Table service, fresh ramen, bigger portion (drink price unverified)</td></tr>
+          <tr><td>COLLIN'S (#B1-27)</td><td>Signature Grilled Chicken Chop + Coke</td><td class="num">$22.78 ($19.00 × 1.199)</td><td>Table service, grilled (not fried) chicken chop with roasted potato and mushroom sauce</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>The crossover point is ~$9.</b> Saizeriya's weekday set lunch at $9.00 nett is already $0.95 cheaper than a Big Mac Meal ($9.95) — with free-flow drinks and table service. McDonald's only clearly wins below $9 (the $5 McSaver meals and app deals) and on speed. And at $14.27, a Pepper Lunch dine-in set is cheaper than a solo delivered Big Mac Meal ($16.44–$18.25) — if you're paying for delivery anyway, the sit-down restaurant is the better deal on price alone, before counting the bigger portion and fresh preparation. Restaurant prices checked Nov 2026.</div>
+  </section>
+
+  <!-- ============ MCDONALD'S PLATTERS ============ -->
+  <section class="sec" id="platters">
+    <div class="sec-head">
+      <div class="kicker">McDonald's · From the app · 2–3 Dec 2026</div>
+      <h2>Breakfast Platters: the same plate costs up to $1.70 more depending on the outlet</h2>
+      <p>McDonald's publishes no price list — prices live outlet-by-outlet in the My McDonald's app. The table below was read from the app's Platters (breakfast) menu for <b>155 of 157 outlets</b> on 2–3 December 2026; these are the in-store mobile-order prices for each pickup outlet. The two outlets that can't be priced: <b>LIDO (Shaw House)</b> — the app says "This store is closed, please select another one" — and <b>Singapore Polytechnic 2 (Closed)</b>, which doesn't support mobile orders. The breakfast menu shows until 11:00, so main-menu burger prices are still not captured — they only appear in the app from 11:00.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Platter</th><th class="num">Cheapest</th><th>Cheapest at</th><th class="num">Dearest</th><th>Dearest at</th><th class="num">Spread</th></tr></thead>
+        <tbody>
+          <tr><td><b>Breakfast Deluxe</b></td><td class="num">$6.70</td><td>Temasek Poly</td><td class="num">$8.40</td><td>8 outlets: Changi T2 / T3 / Transit Lounge, Jewel, Gardens By The Bay, Mandai, Kallang (Stadium), Sengkang Sports Complex</td><td class="num">$1.70</td></tr>
+          <tr><td><b>Breakfast Deluxe Meal</b></td><td class="num">$8.75</td><td>Temasek Poly</td><td class="num">$10.20</td><td>Gardens By The Bay, Mandai Wildlife Reserve</td><td class="num">$1.45</td></tr>
+          <tr><td><b>Big Breakfast®</b></td><td class="num">$5.95</td><td>NTU</td><td class="num">$7.20</td><td>15 outlets, incl. the Changi trio, Jewel, Gardens By The Bay, Mandai, Vivo City, PSA (mTower)</td><td class="num">$1.25</td></tr>
+          <tr><td><b>Big Breakfast® Meal</b></td><td class="num">$8.05</td><td>NTU, Temasek Poly</td><td class="num">$9.00</td><td>The top band — the most common meal price in the set</td><td class="num">$0.95</td></tr>
+          <tr><td><b>Hotcakes with Sausage</b></td><td class="num">$6.20</td><td>Temasek Poly</td><td class="num">$7.65</td><td>11 outlets, incl. the Changi trio, Jewel, Gardens By The Bay, Mandai, Bendemeer, Hougang Street 21</td><td class="num">$1.45</td></tr>
+          <tr><td><b>Hotcakes with Sausage Meal</b></td><td class="num">$8.35</td><td>Temasek Poly</td><td class="num">$9.70</td><td>The top band, at 27 outlets</td><td class="num">$1.35</td></tr>
+          <tr><td><b>Hotcakes</b></td><td class="num">$5.40</td><td>NTU, Temasek Poly</td><td class="num">$6.20</td><td>Changi T2 / T3 / Transit Lounge, Jewel, Gardens By The Bay, Mandai</td><td class="num">$0.80</td></tr>
+          <tr><td><b>Hotcakes Meal</b></td><td class="num">—</td><td colspan="3">Not captured: the price was cut off at the bottom of every screenshot, for all 155 outlets. It is not estimated anywhere in this table.</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Prices cluster in a few bands rather than spreading smoothly — Big Breakfast® Meal, for example, only ever takes seven values across all 155 outlets: $8.05 / $8.15 / $8.25 / $8.50 / $8.65 / $8.75 / $9.00.</p>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Cheapest: the two campus outlets</h3>
+        <p><b>Temasek Poly</b> (21 Tampines Ave 1) is the cheapest outlet overall — cheapest on Breakfast Deluxe ($6.70), Deluxe Meal ($8.75), Hotcakes with Sausage ($6.20) and its Meal ($8.35), and tied with NTU on Big Breakfast® Meal ($8.05) and Hotcakes ($5.40). <b>NTU</b> (76 Nanyang Dr) holds Big Breakfast® alone at $5.95, the cheapest single Platter anywhere. Both are campus-priced and Take Away only — Temasek Poly orders 07:30–20:59, NTU 07:00–22:30.</p>
+        <p style="margin-top:8px">Cheapest non-campus Breakfast Deluxe: <b>$7.40</b>, at Aperia Mall, Fairprice Hub, Metropolis, Parklane and Yishun.</p>
+      </div>
+      <div class="card">
+        <h3>Dearest: the airport / attraction tier</h3>
+        <p>The three Changi Airport outlets (T2 Arrival Hall, T3 Arrival Hall, Transit Lounge) plus <b>Jewel</b> share an identical top tier — Deluxe $8.40, Big Breakfast® $7.20, Hotcakes with Sausage $7.65, Hotcakes $6.20, the highest on every à la carte item. <b>Gardens By The Bay</b> and <b>Mandai Wildlife Reserve</b> match them on every à la carte item and tie the dearest Deluxe Meal at $10.20.</p>
+        <p style="margin-top:8px">But the bands are per-item, not a single outlet tier: <b>Bendemeer</b> and <b>Hougang Street 21</b> tie the dearest Hotcakes with Sausage ($7.65) yet sit in the cheap $9.60 band for the Deluxe Meal.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>At this comparison's two malls</h3>
+      <p style="margin-bottom:10px">NEX and The Woodleigh Mall price Platters identically except for one item — Big Breakfast® is $0.50 cheaper at Woodleigh. Both sit in the common $10.00 Deluxe Meal band, $1.25 above Temasek Poly's $8.75 for the same meal.</p>
+      <div class="tblwrap" style="box-shadow:none">
+        <table class="data" style="min-width:0">
+          <thead><tr><th>Platter</th><th class="num">NEX (#B2-05/06/07/08)</th><th class="num">The Woodleigh Mall (B1-11/12)</th></tr></thead>
+          <tbody>
+            <tr><td>Breakfast Deluxe</td><td class="num">$7.65</td><td class="num">$7.65</td></tr>
+            <tr><td>Breakfast Deluxe Meal</td><td class="num">$10.00</td><td class="num">$10.00</td></tr>
+            <tr><td>Big Breakfast®</td><td class="num">$6.80</td><td class="num"><b>$6.30</b></td></tr>
+            <tr><td>Big Breakfast® Meal</td><td class="num">$8.50</td><td class="num">$8.50</td></tr>
+            <tr><td>Hotcakes with Sausage</td><td class="num">$7.20</td><td class="num">$7.20</td></tr>
+            <tr><td>Hotcakes with Sausage Meal</td><td class="num">$9.45</td><td class="num">$9.45</td></tr>
+            <tr><td>Hotcakes</td><td class="num">$6.00</td><td class="num">$6.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tool" style="margin-top:14px">
+      <h3>Look up your outlet — all 155</h3>
+      <p class="sub">Search by outlet name, or sort by any Platter to find the cheapest near you. NEX and The Woodleigh Mall are highlighted. Hotcakes Meal is not shown — its price is unknown for every outlet (see above).</p>
+      <div class="plat-controls">
+        <div>
+          <label class="fl" for="platSearch">Outlet name</label>
+          <input type="text" id="platSearch" placeholder="e.g. Tampines, Jurong, Changi…" autocomplete="off" />
+        </div>
+        <div>
+          <label class="fl" for="platSort">Sort by</label>
+          <select id="platSort">
+            <option value="-1">Outlet name (A–Z)</option>
+            <option value="0">Breakfast Deluxe — cheapest first</option>
+            <option value="1">Deluxe Meal — cheapest first</option>
+            <option value="2">Big Breakfast® — cheapest first</option>
+            <option value="3">Big Breakfast® Meal — cheapest first</option>
+            <option value="4">Hotcakes with Sausage — cheapest first</option>
+            <option value="5">Hotcakes with Sausage Meal — cheapest first</option>
+            <option value="6">Hotcakes — cheapest first</option>
+          </select>
+        </div>
+      </div>
+      <p class="note" id="platCount" style="margin:12px 0 8px"></p>
+      <div class="tblwrap" style="box-shadow:none">
+        <table class="data" id="platTable">
+          <thead><tr><th>Outlet</th><th class="num">Breakfast Deluxe</th><th class="num">Deluxe Meal</th><th class="num">Big Breakfast®</th><th class="num">Big Breakfast® Meal</th><th class="num">Hotcakes w/ Sausage</th><th class="num">HwS Meal</th><th class="num">Hotcakes</th></tr></thead>
+          <tbody id="platRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px"><b>Availability notes, as shown in the app:</b> Big Breakfast® at Pioneer Mall ($6.80) and the Big Breakfast® Meal at Woodlands North Plaza ($8.50) were marked "Currently unavailable" — prices recorded as shown. Shell Havelock, Shell Hougang and Shell Tampines offer Take Away + Drive-Thru only (no Table Service); Caltex Dunearn likewise offers no Table Service. Source: My McDonald's app screenshots, 2 Dec 2026 ~09:02–09:34 SGT and 3 Dec 2026 ~07:15–08:25 SGT, breakfast Platters menu.</p>
+  </section>
+
+  <!-- ============ HEALTH ROI BENCHMARK ============ -->
+  <section class="sec" id="roi">
+    <div class="sec-head">
+      <div class="kicker">Benchmark · Health ROI</div>
+      <h2>McDonald's vs GYG on health per dollar — benchmarked on the Platters prices</h2>
+      <p><b>Health ROI = health-score points per $1 spent.</b> It answers "how much of the score do I buy per dollar" — nothing more. On that measure McDonald's beats GYG by more than four times, and the real outlet prices from the <a href="#platters">Platters table</a> let us test whether buying at a cheaper outlet improves it further. It does, a little — but the three caveats below matter more than the ratio.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Meal</th><th class="num">Score</th><th class="num">Price</th><th class="num">Health ROI</th></tr></thead>
+        <tbody>
+          <tr><td><b>McDonald's</b> — Filet-O-Fish Eat Light meal (garden side salad instead of fries, water instead of soft drink)</td><td class="num">94.7</td><td class="num">$5.50</td><td class="num"><b>17.2 pts/$</b></td></tr>
+          <tr><td><b>GYG</b> — Mini Bowl (grilled chicken, brown rice) + Street Corn + water</td><td class="num">55.2</td><td class="num">$13.90</td><td class="num"><b>4.0 pts/$</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px"><b>At NEX prices, McDonald's delivers 4.3× the health ROI of GYG.</b> That is a statement about score per dollar, not about which meal is better food — read the caveats before quoting it.</p>
+
+    <h3 style="margin:28px 0 10px">The proxy: what the same meal costs at a cheaper — or dearer — outlet</h3>
+    <p style="color:var(--ink2);max-width:76ch;margin-bottom:14px">There are no per-outlet Filet-O-Fish prices yet — burger meals only appear in the app from 11:00 — so the <b>Breakfast Deluxe Meal</b> ($8.75–$10.20 across the 155 priced outlets, $10.00 at NEX) stands in as the proxy for how much a McDonald's meal varies by outlet. Two proxy methods, both labelled as proxies, not measured prices: <b>A (proportional)</b> — the meal scales with the Deluxe Meal ratio; <b>B (absolute delta)</b> — the meal shifts by the same dollars as the Deluxe Meal. The truth is probably between them.</p>
+    <div class="tblwrap">
+      <table class="data">
+        <thead><tr><th>Outlet</th><th class="num">Deluxe Meal (real)</th><th class="num">Proxy Filet-O-Fish meal</th><th class="num">Proxy health ROI</th></tr></thead>
+        <tbody>
+          <tr><td><b>Temasek Poly</b> (cheapest)</td><td class="num">$8.75</td><td class="num">$4.81 (A) / $4.25 (B)</td><td class="num"><b>19.7–22.3 pts/$</b></td></tr>
+          <tr><td><b>NTU</b></td><td class="num">$9.00</td><td class="num">$4.95 (A) / $4.50 (B)</td><td class="num"><b>19.1–21.0 pts/$</b></td></tr>
+          <tr><td><b>NEX / VivoCity / The Woodleigh Mall</b></td><td class="num">$10.00</td><td class="num">$5.50</td><td class="num"><b>17.2 pts/$</b></td></tr>
+          <tr><td><b>Dearest tier</b> — Gardens By The Bay, Mandai, Changi</td><td class="num">$10.20</td><td class="num">$5.61 (A) / $5.70 (B)</td><td class="num"><b>16.6–16.9 pts/$</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">The cheapest outlet lifts McDonald's ROI by roughly <b>14–29%</b> over NEX. The dearest tier costs only $0.11–$0.20 more per meal than NEX — the outlet spread is small in absolute dollars.</p>
+
+    <div class="tool" style="margin-top:14px">
+      <h3>Proxy calculator — run it for any of the 155 outlets</h3>
+      <p class="sub">Pick an outlet: its real Deluxe Meal price drives both proxy methods for the Filet-O-Fish Eat Light meal (score 94.7; $5.50 at the $10.00 NEX Deluxe Meal baseline). Then add the trip it would take to get there — the travel fields default to the Serangoon → Temasek Poly journey from the research.</p>
+      <div style="margin-bottom:16px">
+        <label class="fl" for="roiOutlet">Outlet</label>
+        <select id="roiOutlet"></select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="calc-inputs">
+        <div>
+          <label class="fl" for="roiMins">Extra round-trip travel (minutes)</label>
+          <input type="number" id="roiMins" value="70" min="0" max="600" step="1" />
+        </div>
+        <div>
+          <label class="fl" for="roiFare">Round-trip fare ($)</label>
+          <input type="number" id="roiFare" value="3.36" min="0" max="50" step="0.01" />
+        </div>
+      </div>
+      <div class="result-line" id="roiOut"></div>
+    </div>
+
+    <div class="callout" style="margin-top:18px"><b>Caveat 1 — travelling time (and fare) eats the saving.</b> Temasek Poly is ~35 minutes one-way from Serangoon by public transport (Circle Line + bus 129B — ~19 min to Tampines West per Moovit, then a ~12 min walk); NTU is ~1 hour (Serangoon to Jurong East alone is 33 min). A round trip to Temasek Poly is ~70 minutes plus ~$3.36 in fares ($1.68 each way, Moovit) to save <b>$0.69–$1.25 on one meal</b> — the fare alone is about 3× the saving, before valuing the time at all. <b>Do not travel for the price.</b> The ROI advantage over GYG already exists at your local outlet (17.2 vs 4.0 at NEX); the cheap-outlet gain is only real if you are already there — a student or staff member at Temasek Poly or NTU.</div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Caveat 2 — high-quality, unprocessed food does not mean good health</h3>
+        <p style="margin-top:6px">GYG's food is the higher-quality, less-processed food in this comparison — fresh grilled chicken, brown rice, guacamole, vegetables — and it still scores 55.2, because <b>sodium dominates the score</b>: the mini bowl + street corn carries 1,576 mg, and a regular bowl alone is 1,700 mg — 85% of the HPB 2,000 mg/day guidance before any side. <b>The salt is in the build, not the processing.</b> Plant-based does not save it either: pulled shiitake is the highest-fat and highest-sodium filling at GYG.</p>
+        <p style="margin-top:8px">So even with good ingredients you have to be selective about what goes into the meal: <b>mini over regular, grilled chicken, skip the cheese and sour cream, watch the corn and the sauces.</b> "Unprocessed" is not a health claim.</p>
+      </div>
+      <div class="card">
+        <h3>Caveat 3 — McDonald's better score comes with poorer macronutrients</h3>
+        <p style="margin-top:6px">The Filet-O-Fish meal wins by being light (351 kcal, 572 mg sodium) — but it is a small, less satiating meal: <b>16 g protein vs GYG's 29.5 g, 2 g fibre vs 6.3 g, 351 kcal vs 585 kcal</b> — built from a fried fish patty, a refined white bun and processed cheese, against GYG's grilled chicken, brown rice and fresh vegetables.</p>
+        <p style="margin-top:8px">The score rewards lightness and low sodium; it does not measure protein quality, fibre adequacy, micronutrients, satiety or processing. So McDonald's has the better score-per-dollar <b>and</b> the poorer macronutrient profile. The honest summary: <b>best health ROI on the score, not the best meal.</b></p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:14px"><b>Robustness — the conclusion survives both price uncertainties.</b> If the side/drink swap is not free and the Filet-O-Fish meal is really the $7.45 Extra Value Meal, McDonald's ROI is 12.7 — still 3.2× GYG. If GYG's drink is included and its meal is really $9.90, GYG's ROI is 5.6 — still 3.1× below McDonald's. Note also that $5.50 is the standard-tier McSaver figure, not a NEX-verified price, and NEX runs near the top of the Platters band — so the NEX Filet-O-Fish meal could be a little above $5.50. Either way the ranking does not flip.</p>
+  </section>
+
+  <!-- ============ CAVEATS ============ -->
+  <section class="sec" id="caveats">
+    <div class="sec-head">
+      <div class="kicker">Read before you quote a number</div>
+      <h2>Limits &amp; caveats</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>On the health side</h3>
+        <ul class="tight">
+          <li><b>Only 9 of 30 brands can be scored.</b> The other 21 publish no usable nutrition — don't let the ranking imply otherwise.</li>
+          <li><b>Jollibee's score is a range, 72.8–95.0.</b> Singapore serves a random part: a drumstick (410 kcal, 270 mg sodium) would rank #1; a thigh (570 kcal, 400 mg) ranks 6th. You can't choose, so the midpoint 83.9 is used.</li>
+          <li><b>Wingstop's 77.5 is an upper bound.</b> Saturated fat, sugar and fibre are unpublished and score as 0. At a plausible 8 g saturated fat (for 39 g total fat) it falls to ~61.5, below Subway; at 12 g, to 53.5, below GYG.</li>
+          <li>The score doesn't measure micronutrients, processing level or food quality — and it rewards lighter meals. Read calories and protein alongside it.</li>
+          <li>McDonald's nutrition is Dec 2023 vintage and publishes no sugar; KFC publishes no sugar or fibre for food; Stuff'd totals are calculated sums from its official calculator; Subway publishes no drink nutrition.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>On the price side</h3>
+        <ul class="tight">
+          <li><b>Most prices are not counter-verified.</b> Burger King and GYG publish no prices, and McDonald's publishes none either — with one exception: breakfast Platters, read directly from the My McDonald's app for 155 outlets on 2–3 Dec 2026 (see <a href="#platters">Platters by outlet</a>). McDonald's main-menu prices here remain secondary/delivery listings — burger prices only appear in the app from 11:00 and are still uncaptured. Many other figures are single-sourced aggregator guides or delivery listings. Delivery runs ~$1–2 higher than counter at GYG, more at McDonald's.</li>
+          <li><b>Assumptions flagged, not settled:</b> McDonald's side/drink swap assumed free (unconfirmed — $7.45 EVM is the upper bound); Jollibee water assumed to count as the Value Meal drink (unverified); GYG Mini Meal drink inclusion unresolved.</li>
+          <li><b>Conflicts found and not resolved:</b> Jollibee 1pc Chickenjoy $4.95 (Oct list) vs $5.70 (app, 1 Dec — possible price rise or app mark-up); BK Whopper Value Meal $10.35 (app) vs $15.10 (aggregators); Maki-San Mega Combo A $15.90 vs $16.20; Tenderfresh Lucky Set $6.90 vs $7.90; Hi NOODLE shrimp noodle $7.90 vs $9.90; Yew Kee Set $9.00 vs $7 (older); US Pizza personal $9.90 vs $13.90.</li>
+          <li><b>Offers are date-specific:</b> GYG's $3 Brekkie is Thu 3 Dec 2026 before 10:30am only; $6 Minis is Sun 6 Dec 2026 from 10:30am only.</li>
+          <li>EAT.'s Woodleigh halal status is unresolved — its homepage says "Serving Halal Local Delights" but older guides say not certified, and Woodleigh wasn't in the official outlet list shown 2 Dec 2026. Verify at the counter.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Sources:</b> brand official sites and nutrition guides (McDonald's SG, KFC SG, Subway SG nutrition PDF Oct 2026, Stuff'd SG nutrition calculator, GYG Australia nutrition guide Mar 2026, Popeyes US Nov 2026, Wingstop US Apr 2025, Jollibee US, Church's Texas Chicken US 2025, MOS Burger Japan), GYG SG official blog offer T&amp;Cs, McDelivery T&amp;Cs (21 Aug 2026), My McDonald's app screenshots (breakfast Platters prices, 155 outlets, 2–3 Dec 2026), The Woodleigh Mall store list (crawled 1 Dec 2026), NEX directory via Places and guides, SFA licence records, and delivery/aggregator listings (foodpanda, GrabFood, menussingapore) where official prices don't exist. Every score in this app is reproducible from the stated formula and the item figures shown.</p>
+    <p>Prepared 2 December 2026; McDonald's Platters prices, the health-ROI benchmark, the macronutrient head-to-head table and the macro/micro rankings added 3 December 2026. Prices and offers are December 2026 as checked; menus, prices and offers change — verify at the counter before ordering, especially the single-sourced and conflicting figures flagged above.</p>
+  </footer>
+</main>
+
+<script>
+/* ================= DATA (from research, 1–2 Dec 2026) ================= */
+var MEALS = [
+ {brand:"McDonald's", rank:1, order:"Filet-O-Fish Eat Light meal — garden side salad instead of fries, Ice Mountain water instead of soft drink",
+  kcal:351, protein:16, fat:13, satfat:5, sugar:null, fibre:2, sodium:572, score:94.7, price:5.50, ppd:17.2,
+  src:"McDonald's SG official nutrition (Dec 2023 vintage). Sugar not published; sat fat ~5 g is the Filet-O-Fish only (salad ~0 g, estimated); fibre 2 g is the Filet-O-Fish only.",
+  priceNote:"McSaver Filet-O-Fish Meal $5.50 — the side/drink swap is assumed free (unconfirmed). The standard Filet-O-Fish Extra Value Meal is $7.45, the upper bound.",
+  items:[["Filet-O-Fish + garden side salad + water (official Eat Light meal total)",351,16,13,5,null,2,572]],
+  why:"Wins by being the lightest meal and the lowest-sodium of any scored meal — not by being the most nutritious per calorie. 16 g of protein is the lowest here, and 351 kcal is a small lunch."},
+ {brand:"KFC", rank:2, order:"Original Recipe Thigh (1pc) + Corn Cup (regular) + Coke Zero (regular)",
+  kcal:357, protein:27.2, fat:18.1, satfat:5.9, sugar:null, fibre:null, sodium:880, score:88.0, price:11.35, ppd:7.8,
+  src:"KFC SG official nutrition and prices (kfc.com.sg). Sugar and fibre not published by KFC SG for food; Corn Cup fat/sat fat unpublished.",
+  priceNote:"$4.50 chicken + $3.30 Corn Cup + $3.55 Coke Zero = $11.35, all à la carte — KFC has no cheap light-meal bundle. Cheaper alternative: the $5.00 BBQ Tenders Burger Meal (weekdays, dine-in/takeaway) — 553 kcal, 1,332 mg sodium with coleslaw and Coke Zero — scores lower but costs less than half.",
+  items:[["Original Recipe Thigh (1pc)",309,25.8,18.1,5.9,null,null,732],["Corn Cup (regular)",48,1.4,null,null,null,null,127],["Coke Zero (regular)",0,0,0,0,0,0,21]],
+  why:"Second-healthiest, but more than twice the McDonald's price. The thigh alone is 732 mg of sodium."},
+ {brand:"Jollibee", rank:3, rankLabel:"3=", order:"1pc Chickenjoy (Original) with steamed rice — no gravy — and bottled water instead of a soft drink (1pc Chickenjoy with 1 Side Value Meal)",
+  kcal:490, protein:27.5, fat:21, satfat:5, sugar:0, fibre:1, sodium:335, score:83.9, scoreRange:"72.8–95.0", price:6.95, ppd:12.1,
+  src:"Jollibee US official nutrition PDF — figures are the midpoint of a range, because Singapore serves a random part. MUIS halal-certified.",
+  priceNote:"$6.95 assumes bottled water counts as the Value Meal drink — unverified; otherwise $5.95 plus water bought separately. Note: the brand's own app priced 1pc Chickenjoy at $5.70 for pickup on 1 Dec vs $4.95 on the October in-store list — a possible December rise or app mark-up, unresolved.",
+  items:[["1pc Chickenjoy + steamed rice + water (midpoint)",490,27.5,21,5,0,1,335]],
+  why:"The honest score is a range: drumstick end 410 kcal / 270 mg sodium scores 95.0 (would rank #1); thigh end 570 kcal / 400 mg scores 72.8 (would rank 6th). You can't choose which part you get."},
+ {brand:"Texas Chicken", rank:3, rankLabel:"3=", order:"3pc Chicken Tenders (Original) + Mashed Potatoes (regular) instead of fries + Dasani water — no biscuit",
+  kcal:380, protein:26, fat:13, satfat:3, sugar:2, fibre:5, sodium:1571, score:83.9, price:13.50, ppd:6.2,
+  src:"Church's Texas Chicken (US) official Nutrition & Allergen Guide 2025. MUIS halal-certified.",
+  priceNote:"$13.50 à la carte — more than the standard 2pc Chicken Meal ($11.40), because removing the bundled biscuit loses the meal bundling. December offers (app, 24 Nov): Mon–Tue 4pc Chicken $9.90 (U.P. $19.60); Wed 3pc Chicken + 4pc Drumlets $9.90 (U.P. $20.70); weekday 50% Value Deals.",
+  items:[["3pc Tenders, Original (3 × 90 kcal)",270,24,12,3,null,null,921],["Mashed Potatoes, regular",110,2,1,null,2,2,650],["Dasani water",0,0,0,0,0,0,0]],
+  why:"The sodium is the story: 1,571 mg is 79% of the HPB daily guidance, driven by the mash gravy — the tenders alone are 921 mg."},
+ {brand:"Wingstop", rank:5, order:"6pc Classic Wings Combo, Plain flavour — Cajun Fried Corn side, water, dip skipped",
+  kcal:740, protein:66, fat:39, satfat:null, sugar:null, fibre:null, sodium:480, score:77.5, price:11.80, ppd:6.6,
+  src:"Wingstop US official nutrition guide (Apr 2025). Saturated fat, sugar and fibre are NOT published for these items and score as 0 — this score is an upper bound.",
+  priceNote:"$11.80 is the 6pc Classic Wings Combo (in-store price unresolved; the combo includes a dip, which is skipped here). The standard combo with seasoned fries, ranch dip and a Coke is ~1,500 kcal.",
+  items:[["6pc Classic Wings, Plain",540,60,30,null,null,null,180],["Cajun Fried Corn (regular)",200,6,9,null,null,null,300],["Water",0,0,0,0,0,0,0]],
+  why:"Fragile score: the 66 g protein is real, but so are the 740 kcal. If saturated fat is ~8 g (plausible for 39 g total fat), the score falls to ~61.5 — below Subway. At 5 g it's 67.5; at 12 g, 53.5 — below GYG."},
+ {brand:"Stuff'd", rank:6, order:"Beef Birria Kebab, lean build (10″ wholemeal tortilla, beef birria, lettuce, habanero only) + Edamame side + Dasani water",
+  kcal:437, protein:22.2, fat:17.9, satfat:7.0, sugar:7.1, fibre:7.0, sodium:1318, score:73.3, price:14.30, ppd:5.1,
+  src:"Calculated from Stuff'd's official SG nutrition calculator — calculated sums, not published totals. The $1.50 side's own nutrition is unpublished; the calculator's edamame topping value is used as a proxy.",
+  priceNote:"$10.30 kebab + $1.50 side + $2.50 water = $14.30 (delivery prices). Lightest alternative (not ranked — below the 350 kcal meal floor): Smoked Salmon Daily Bowl + water, 276 kcal / 21.7 g protein / 1,493 mg sodium, $14.10.",
+  items:[["Beef Birria Kebab, lean build",378.6,17.4,16.2,6.4,6.4,4.1,924],["Edamame side (calculator proxy)",58.8,4.8,1.7,0.6,0.7,2.9,393.6],["Dasani water",0,0,0,0,0,0,0]],
+  why:"Even the leanest Stuff'd builds are salty, because the components are individually salty (salmon 548.8 mg, edamame 393.6 mg, habanero 317.1 mg in the calculator)."},
+ {brand:"Subway", rank:7, order:"Everyday Value Meal — Chicken Delite 6″, white bread, no cheese, honey mustard instead of chipotle southwest, all vegetables; Raspberry Cheesecake cookie; water instead of soft drink",
+  kcal:504, protein:29.1, fat:12.8, satfat:6.1, sugar:24.9, fibre:3.3, sodium:872, score:66.8, price:6.80, ppd:9.8,
+  src:"Subway SG official nutrition PDF (Oct 2026) — the sub is calculated from the standard Chicken Delite (392 kcal) with bread, cheese and sauce swaps applied. Subway publishes no nutrition for any drink. There is no $5 Footlong in Singapore.",
+  priceNote:"$6.80 is the official Everyday Value Meal (6-inch sub + cookie + 16oz drink; 5 fillings only, participating restaurants, limited time).",
+  items:[["Chicken Delite 6″, modified build",300,27.1,4.0,1.1,9.1,2.8,696],["Raspberry Cheesecake cookie",204,2.0,8.8,5.0,15.8,0.5,176],["Water",0,0,0,0,0,0,0]],
+  why:"The cookie is the problem: 204 kcal and 15.8 g sugar — 63% of the meal's sugar. Without it, the sub alone would score ~76.8."},
+ {brand:"Guzman y Gomez (GYG)", rank:8, order:"Mini Burrito Bowl — grilled chicken, brown rice, no cheese, no sour cream — + Street Corn + water",
+  kcal:585, protein:29.5, fat:20.6, satfat:7.5, sugar:5.0, fibre:6.3, sodium:1576, score:55.2, price:13.90, ppd:4.0,
+  src:"GYG Australia official nutrition guide (Mar 2026) — GYG SG publishes no Singapore nutrition, only an allergen statement. The figures are the standard build; the no-cheese/no-sour-cream swaps save a little more, unquantified.",
+  priceNote:"Mini Meal $9.90 + water $4.00 (delivery price) = $13.90. The Mini Meal's drink inclusion is unresolved — the meal may be $9.90 if a drink is included.",
+  items:[["Mini Bowl, grilled chicken (AU)",409,24.2,12.8,5.1,1.9,3.2,992],["Street Corn (AU)",176,5.3,7.8,2.4,3.1,3.1,584],["Water",0,0,0,0,0,0,0]],
+  why:"Sodium sinks it: a regular bowl alone is 1,700 mg; the mini bowl alone is 992 mg. The leanest regular main is the grilled chicken Bowl (659 kcal, 43.8 g protein); Enchilada/Nachos/Cali run 950–1,240 kcal. Pulled shiitake is the highest-fat, highest-sodium filling in nearly every format despite being plant-based (Burrito: 899 kcal / 41.2 g fat / 2,390 mg sodium vs grilled chicken 773 / 23.5 / 1,950)."},
+ {brand:"Popeyes", rank:9, order:"3pc Classic Tenders + Coleslaw (regular) + water",
+  kcal:550, protein:36, fat:31, satfat:11, sugar:10, fibre:3, sodium:1910, score:42.5, price:16.80, ppd:2.5,
+  src:"Popeyes US official nutrition (Nov 2026) — no Singapore nutrition exists.",
+  priceNote:"$8.95 tenders + $4.15 coleslaw + $3.70 water = $16.80 (foodpanda delivery prices; in-store lower, unverified). The most expensive healthiest meal of the nine. The lowest SG-sold main by calories is a 1pc Leg (200 kcal), but it isn't sold as a meal.",
+  items:[["3pc Classic Tenders",390,35,19,9,0,1,1700],["Coleslaw (regular)",160,1,12,2,10,2,210],["Water",0,0,0,0,0,0,0]],
+  why:"Lowest score of the nine: the tenders alone carry 1,700 mg of sodium — 85% of the daily guidance — and coleslaw is the lightest side available."}
+];
+
+var BRANDS = [
+ ["Guzman y Gomez (GYG)","#02-14","—","Full restaurant","scored"],
+ ["McDonald's","#B2-05/06/07/08","#B1-11/12","Full restaurant","scored"],
+ ["KFC","#B1-32/33","—","Full restaurant","scored"],
+ ["Burger King","#B1-30/31","—","Full restaurant","no"],
+ ["Popeyes","—","#01-22/23","Full restaurant","scored"],
+ ["Wingstop","—","#01-57","Full restaurant","scored"],
+ ["4Fingers","#B2-50/51","—","Full restaurant","no"],
+ ["Stuff'd","#B2-47A (kiosk)","#B1-K25 (kiosk)","Takeaway kiosk","scored"],
+ ["Subway","#02-11","#B1-05","Full restaurant","scored"],
+ ["Jollibee","#B1-28/29","—","Full restaurant","scored"],
+ ["MOS Burger","#B2-02/03","—","Full restaurant","no"],
+ ["Texas Chicken","#04-18/19/20","—","Full restaurant","scored"],
+ ["A&W","—","#01-40","Full restaurant","no"],
+ ["Yoshinoya","#B1-36/37","—","Full restaurant","no"],
+ ["Wok Hey","#B2-10 (kiosk)","#B1-K4 (kiosk)","Takeaway kiosk","no"],
+ ["Eat 3 Bowls","#B1-13/14","—","Full restaurant","no"],
+ ["Delibowl Express","#04-15/16","—","Counter (modern cai png)","no"],
+ ["Yew Kee Specialities","#B1-46A ⚠️","#B1-04","Counter","no"],
+ ["Go-Ang Pratunam Chicken Rice","#B1-05/06","—","Full restaurant","no"],
+ ["Maki-San","—","#B1-K18/K19 (kiosk)","Kiosk","no"],
+ ["Qin Ji Rougamo","—","#B1-K35/K36 (kiosk)","Kiosk","no"],
+ ["Hi NOODLE","—","#01-27/28","Full restaurant","no"],
+ ["Pasta Express","—","#B1-K23 (kiosk)","Kiosk","no"],
+ ["US Pizza","—","#B1-K12 (kiosk)","Kiosk","no"],
+ ["Tenderfresh Xpress","—","#B1-K20/K21 (kiosk)","Kiosk","no"],
+ ["The Soup Spoon Union","—","#B1-K37 (kiosk)","Kiosk","no"],
+ ["Time for Thai","—","#B1-K38 (kiosk)","Kiosk","no"],
+ ["Yuen Kee Dumpling","—","#B1-13","Full restaurant","no"],
+ ["Thunder Tea Rice","—","#B1-K15 (kiosk)","Kiosk","no"],
+ ["EAT.","—","#B1-K40 (kiosk)","Kiosk","no"]
+];
+
+var UNSCORED = [
+ ["Burger King","Tendergrill Chicken, Make It Light — cup salad instead of fries, water instead of soft drink. Tendergrill ~345 kcal / ~24 g protein (secondary source only); salad, sodium, sat fat, sugar, fibre all unpublished","$10.00","—"],
+ ["4Fingers","Tofu Salad + plain rice + water (combo). No official nutrition exists in any market","$13.80 (delivery; in-store unresolved)","—"],
+ ["MOS Burger","Wedge Salad Burger, Teriyaki Chicken (bun-free Natsumi) + Green Salad + Coke Zero. Burger alone 186 kcal / 15 g protein / 11 g fat (JP official); salad and drink unpublished","$11.15","No"],
+ ["A&W","Grilled Chicken Sandwich (no mayo if offered — unconfirmed) + Straight Cut Fries Regular + Dasani water. Indicative ~690 kcal (US sandwich proxy + guide-only fries estimate); not scored","$15.75","Yes"],
+ ["Yoshinoya","Gyudon Veg, Regular, + miso soup + Dasani water","$12.20","Yes"],
+ ["Wok Hey","Egg Fried Rice Healthier Edition with Grilled Chicken, less oil, less chilli, add broccoli and nai bai; water bought elsewhere (no drink sold)","$8.90","Yes"],
+ ["Eat 3 Bowls","Shredded Chicken Rice + Blanched Vegetables + water, less sauce","$13.40 excl. water","No"],
+ ["Delibowl Express","Rice + $1.99 vegetable dish + $2.99 chicken/tofu dish, less sauce + water. Dishes only $4.98 — rice charge and water price unknown, no single total","$4.98 dishes only","No (NEX outlet)"],
+ ["Yew Kee Specialities","Braised Duck Porridge, skinless duck, less sauce, extra bean sprouts, no chilli + water","$6.00 + water (unknown)","No"],
+ ["Go-Ang Pratunam Chicken Rice","Steamed chicken rice, breast, less rice, extra cucumber, chilli on the side/omitted + water","$5.80++ + water (unknown)","Yes"],
+ ["Maki-San","Mega San Salad — salmon sashimi + tofu, no mayo + water","$15.20 in-store","Yes"],
+ ["Qin Ji Rougamo","Healthy Vegetable Rougamo + Cold Noodles Skin + soya bean milk","$14.90","No"],
+ ["Hi NOODLE","Pickled Vegetable Fish Noodle, extra veg from free condiment bar, free coffee","$10.90","No"],
+ ["Pasta Express","BYO tomato-sauce spaghetti, chicken breast, spinach/mushroom + drink","$8.00 student meal (single source, not Woodleigh-confirmed)","No"],
+ ["US Pizza","X Solo Box, thin-crust Vegi Lover + lightest side + water","from $10.90 + drink (drink price unpublished)","Yes"],
+ ["Tenderfresh Xpress","Half Honey Glazed Roasted Spring Chicken + bottled water","$12.40","Yes"],
+ ["The Soup Spoon Union","Regular Tokyo Chicken Stew + Steamed Broccoli with Dukkah + bottled water. Soup only: 71 kcal / 7 g protein / 412 mg sodium per 250 g (2018 booklet); bowl weight unpublished, so no bowl total","$18.10","Yes*"],
+ ["Time for Thai","Basil Chicken with Rice + Papaya Salad + Iced Lemongrass, non-spicy","$15.80","Yes"],
+ ["Yuen Kee Dumpling","Dumpling Noodle Set — Cabbage & Pork dumplings in Cantonese soup (not chilli-oil/peanut sauce) + Broccoli with Garlic + Homemade Barley","$11.80","No"],
+ ["Thunder Tea Rice","Thunder Tea Rice [VEGAN] + Hakka Beancurd 1 pc + Homemade Barley","$12.40","Yes"],
+ ["EAT.","Fish Dumpling Noodle Set Meal with Hot Tea + Handmade Beancurd with Fishpaste","$10.50","Unresolved†"]
+];
+
+var COMBOS = [
+ ["GYG","Regular Burrito (grilled chicken) + Regular Fries Meal","$21.70 (delivery)","1,271 kcal, 53.6 g protein, 13.1 g sat fat, 2,434 mg sodium (AU; drink is a generic Coke figure)"],
+ ["McDonald's","Big Mac Extra Value Meal","$9.95","942 kcal, 33 g protein, 17 g sat fat, 1,557 mg sodium (official)"],
+ ["KFC","Zinger Meal","$8.35","851 kcal, 29.4 g protein, ≥8.1 g sat fat (fries n/p), ≥1,718 mg sodium (drink n/p) (official)"],
+ ["Burger King","Whopper Value Meal","$10.35 (app, Kallang; aggregators say $15.10 — conflicting)","~989 kcal (secondary)"],
+ ["Popeyes","2pc Chicken Combo","$11.10 in-store","Not precisely quantifiable (mixed pieces)"],
+ ["Wingstop","6pc Classic Wings Combo (Plain + seasoned fries + ranch + Coke, example build)","$11.80","~1,500 kcal, 70 g protein, 1,300 mg sodium (US)"],
+ ["4Fingers","6pc Chicken Katsu Combo","$14.00 (delivery)","Not published"],
+ ["Stuff'd","Chicken Kebab Combo","$11.60","443.3 kcal for the lean-build main only; side + drink unpublished"],
+ ["Subway","6″ Sub with Cookie Meal (Chicken Delite + choc chip cookie + soft drink)","$11.90 (foodpanda)","760 kcal, 32.2 g protein, 9.2 g sat fat, 1,224 mg sodium (official PDF + generic drink)"],
+ ["Jollibee","1pc Chickenjoy + Jolly Spaghetti Value Meal","$8.50","860–1,020 kcal, 1,990–2,120 mg sodium (US; drink n/p)"],
+ ["MOS Burger","MOS Burger Set (burger + small fries + drink)","$9.00","610 kcal burger + fries (JP; drink n/p)"],
+ ["Texas Chicken","2pc Chicken Meal","$11.40","668–1,182 kcal, 1,874–3,078 mg sodium (US; drink n/p)"],
+ ["A&W","Mozza Burger Combo","$14.90","SG unknown; indicative non-SG floor ~910 kcal before the drink — the SG version is double-patty plus a chicken slice, so materially higher"],
+ ["Yoshinoya","Beef & Salmon Combo (bowl only); as a meal + miso soup + soft drink","$11.90 / $16.60","Not published"],
+ ["Wok Hey","Egg Fried Rice with Grilled Chicken (no named set)","$7.30","Not published"],
+ ["Eat 3 Bowls","3 Bowls Signature Trio Combo","$14.90; + drink ≈ $19.90–$20.90","Not published"],
+ ["Delibowl Express","No named set; rice + 2 dishes","$3.98–$8.00 + rice","Not published"],
+ ["Yew Kee","Yew Kee Set (1 pax)","$9.00 (older report $7 — conflict)","Not published"],
+ ["Go-Ang","Single Portion Chicken Rice (no named set)","$5.80++ (thigh $6.80++)","Not published"],
+ ["Maki-San","Mega Combo A","$15.90 in-store / $16.20 foodpanda (conflicting)","Not published"],
+ ["Qin Ji Rougamo","Set B (Pork Rougamo + Cold Noodles Skin + Soya Bean Milk)","$12.80 (saves $2.40 vs à la carte $15.20)","Not published"],
+ ["Hi NOODLE","No combo; Scallion Oil Shrimp Noodle + Mantou + free coffee","~$13.90 (shrimp noodle price conflicts $7.90 vs $9.90)","Not published"],
+ ["Pasta Express","No combo; Chicken Alfredo","$10.05","Not published"],
+ ["US Pizza","X Solo Box (personal pizza + 1 of 12 sides)","from $10.90","Not published"],
+ ["Tenderfresh Xpress","Lucky Set (2pc fried chicken + fries + coleslaw)","$6.90 / $7.90 (conflicting)","Not published"],
+ ["The Soup Spoon","Red Rice Set (soup + bread roll + red rice + beverage)","$13.70","Not published"],
+ ["Time for Thai","No set; Pad Thai + Thai Fish Cake + Thai Iced Green Tea","$19.30","Not published"],
+ ["Yuen Kee Dumpling","Shrimp Series Wanton Set Meal","$12.80","Not published"],
+ ["Thunder Tea Rice","Thunder Tea Combo with Basil Chicken Set","$13.80","Not published"],
+ ["EAT.","Fishball Noodle Set Meal (noodle + hot coffee/tea)","$6.80","Not published"]
+];
+
+var CHEAPEST = [
+ ["McDonald's","$5.50"],["Subway","$6.80"],["Jollibee","$6.95"],["Burger King","$10.00"],["EAT.","$10.50"],
+ ["Hi NOODLE","$10.90"],["MOS Burger","$11.15"],["KFC","$11.35"],["Wingstop","$11.80"],["Yuen Kee Dumpling","$11.80"],
+ ["Yoshinoya","$12.20"],["Tenderfresh Xpress","$12.40"],["Thunder Tea Rice","$12.40"],["Texas Chicken","$13.50"],
+ ["4Fingers","$13.80"],["GYG","$13.90"],["Stuff'd","$14.30"],["Qin Ji Rougamo","$14.90"],["Maki-San","$15.20"],
+ ["A&W","$15.75"],["Time for Thai","$15.80"],["Popeyes","$16.80"],["The Soup Spoon Union","$18.10"]
+];
+
+/* ================= HELPERS ================= */
+function fmt(n){ return n==null ? "n/p" : (Math.round(n*10)/10).toLocaleString("en-SG"); }
+function scoreClass(s){ return s>=80 ? "g" : (s>=60 ? "a" : "r"); }
+function money(n){ return "$"+n.toFixed(2); }
+
+/* ================= LEADERBOARD ================= */
+(function(){
+  var board = document.getElementById("board");
+  MEALS.forEach(function(m){
+    var sodPct = Math.round(m.sodium/2000*100);
+    var rows = m.items.map(function(it){
+      function c(v){ return v==null ? '<span class="na">n/p</span>' : fmt(v); }
+      return "<tr><td>"+it[0]+"</td><td>"+c(it[1])+"</td><td>"+c(it[2])+"</td><td>"+c(it[4])+"</td><td>"+c(it[5])+"</td><td>"+c(it[6])+"</td><td>"+c(it[7])+"</td></tr>";
+    }).join("");
+    var el = document.createElement("article");
+    el.className = "meal";
+    el.innerHTML =
+      '<div class="meal-top"><div class="rank">'+(m.rankLabel||m.rank)+'</div>'+
+      '<div><div class="meal-name">'+m.brand+'</div><div class="meal-order">'+m.order+'</div></div>'+
+      '<div class="scorebox"><div class="score '+scoreClass(m.score)+'">'+m.score.toFixed(1)+'<small> /100</small></div>'+
+      '<div class="mono" style="font-size:13px;color:var(--ink2)">'+money(m.price)+' · '+m.ppd.toFixed(1)+' pts/$</div></div></div>'+
+      '<div class="bar"><i class="'+scoreClass(m.score)+'" style="width:'+m.score+'%"></i></div>'+
+      '<div class="stats">'+
+        '<span><b>'+fmt(m.kcal)+'</b> kcal</span>'+
+        '<span><b>'+fmt(m.protein)+' g</b> protein</span>'+
+        '<span><b>'+fmt(m.fat)+' g</b> fat</span>'+
+        '<span>'+(m.satfat==null?'<span class="na">sat fat n/p</span>':'<b>'+fmt(m.satfat)+' g</b> sat fat')+'</span>'+
+        '<span>'+(m.sugar==null?'<span class="na">sugar n/p</span>':'<b>'+fmt(m.sugar)+' g</b> sugar')+'</span>'+
+        '<span>'+(m.fibre==null?'<span class="na">fibre n/p</span>':'<b>'+fmt(m.fibre)+' g</b> fibre')+'</span>'+
+        '<span class="'+(sodPct>=75?"sodflag":"")+'"><b>'+fmt(m.sodium)+' mg</b> sodium ('+sodPct+'% of day)</span>'+
+      '</div>'+
+      '<details><summary>Item breakdown, price notes &amp; sources</summary><div class="detail-body">'+
+      '<table class="items"><thead><tr><th>Item</th><th>kcal</th><th>Protein</th><th>Sat fat</th><th>Sugar</th><th>Fibre</th><th>Sodium</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<p class="note"><b>Why this rank:</b> '+m.why+'</p>'+
+      '<p class="note"><b>Price:</b> '+m.priceNote+'</p>'+
+      '<p class="src">Nutrition source: '+m.src+'</p>'+
+      '</div></details>';
+    board.appendChild(el);
+  });
+})();
+
+/* ================= BRAND / UNSCORED / COMBO TABLES ================= */
+document.getElementById("brandRows").innerHTML = BRANDS.map(function(b){
+  return "<tr><td><b>"+b[0]+"</b></td><td>"+b[1]+"</td><td>"+b[2]+"</td><td>"+b[3]+"</td><td>"+
+    (b[4]==="scored" ? '<span class="pill g">Scored</span>' : '<span class="pill n">No nutrition published</span>')+"</td></tr>";
+}).join("");
+document.getElementById("unscoredRows").innerHTML = UNSCORED.map(function(u){
+  return "<tr><td><b>"+u[0]+"</b></td><td>"+u[1]+"</td><td class='num'>"+u[2]+"</td><td><span class='halal'>"+u[3]+"</span></td></tr>";
+}).join("") + '<tr><td colspan="4" style="font-size:13px;color:var(--ink2)">* The Soup Spoon\'s halal status is a brand-level claim in guides; the official menu PDF used for prices does not state Halal. † EAT.: the official homepage headline reads "Serving Halal Local Delights", but older guides say not halal-certified and Woodleigh was not in the official outlet list shown 2 Dec 2026 — verify at the counter.</td></tr>';
+document.getElementById("comboRows").innerHTML = COMBOS.map(function(c){
+  return "<tr><td><b>"+c[0]+"</b></td><td>"+c[1]+"</td><td class='num'>"+c[2]+"</td><td>"+c[3]+"</td></tr>";
+}).join("");
+
+/* ================= POINTS PER $ + CHEAPEST ================= */
+(function(){
+  var sorted = MEALS.slice().sort(function(a,b){return b.ppd-a.ppd;});
+  var max = sorted[0].ppd;
+  document.getElementById("ppdRows").innerHTML = sorted.map(function(m){
+    return '<div class="sodrow"><span class="nm">'+m.brand.replace("Guzman y Gomez ","")+'</span>'+
+      '<span class="track"><i class="ok" style="width:'+Math.round(m.ppd/max*100)+'%"></i></span>'+
+      '<span class="pc">'+m.ppd.toFixed(1)+'</span></div>';
+  }).join("");
+  document.getElementById("cheapRows").innerHTML = CHEAPEST.map(function(c,i){
+    return '<div class="sodrow"><span class="nm">'+(i+1)+'. '+c[0]+'</span>'+
+      '<span class="track"><i style="width:'+Math.round(parseFloat(c[1].slice(1))/18.10*100)+'%"></i></span>'+
+      '<span class="pc">'+c[1]+'</span></div>';
+  }).join("");
+})();
+
+/* ================= SODIUM CHARTS ================= */
+(function(){
+  function row(name, mg){
+    var pc = Math.round(mg/2000*100);
+    var cls = pc>=100 ? "over" : (pc>=50 ? "" : "ok");
+    return '<div class="sodrow"><span class="nm">'+name+'</span><span class="track"><i class="'+cls+'" style="width:'+Math.min(pc,100)+'%"></i></span><span class="pc">'+pc+'%</span></div>';
+  }
+  var healthy = MEALS.slice().sort(function(a,b){return a.sodium-b.sodium;});
+  document.getElementById("sodHealthy").innerHTML = healthy.map(function(m){ return row(m.brand.replace("Guzman y Gomez ",""), m.sodium); }).join("");
+  document.getElementById("sodStandard").innerHTML =
+    row("Texas 2pc meal (up to)",3078)+row("GYG regular burrito meal",2434)+row("Jollibee spaghetti meal (up to)",2120)+
+    row("KFC Zinger Meal (at least)",1718)+row("McDonald's Big Mac Meal",1557)+row("Wingstop standard combo",1300)+row("Subway cookie meal",1224);
+})();
+
+/* ================= COMPARE TOOL ================= */
+(function(){
+  var selA = document.getElementById("cmpA"), selB = document.getElementById("cmpB");
+  MEALS.forEach(function(m,i){
+    selA.add(new Option(m.brand+" — "+m.score.toFixed(1), i));
+    selB.add(new Option(m.brand+" — "+m.score.toFixed(1), i));
+  });
+  selA.value = 7; selB.value = 0; /* GYG vs McDonald's by default */
+  var ROWS = [
+    ["Score", function(m){return m.score.toFixed(1);}, function(m){return m.score;}, 100, false],
+    ["Price", function(m){return money(m.price);}, function(m){return m.price;}, 20, true],
+    ["Calories", function(m){return fmt(m.kcal)+" kcal";}, function(m){return m.kcal;}, 800, true],
+    ["Sodium", function(m){return fmt(m.sodium)+" mg";}, function(m){return m.sodium;}, 2000, true],
+    ["Sat fat", function(m){return m.satfat==null?"n/p":fmt(m.satfat)+" g";}, function(m){return m.satfat||0;}, 15, true],
+    ["Sugar", function(m){return m.sugar==null?"n/p":fmt(m.sugar)+" g";}, function(m){return m.sugar||0;}, 30, true],
+    ["Protein", function(m){return fmt(m.protein)+" g";}, function(m){return m.protein;}, 70, false],
+    ["Fibre", function(m){return m.fibre==null?"n/p":fmt(m.fibre)+" g";}, function(m){return m.fibre||0;}, 8, false]
+  ];
+  function card(m){
+    var html = '<div class="brand">'+m.brand+'</div><div style="font-size:13.5px;color:var(--ink2)">'+m.order+'</div><div class="vs-rows">';
+    ROWS.forEach(function(r){
+      var v = r[2](m), pct = Math.min(100, v/r[3]*100);
+      html += '<div class="vs-row"><span class="k">'+r[0]+'</span><span class="track"><i class="'+(r[0]==="Sodium"&&v>=1500?"warn":"")+'" style="width:'+pct+'%"></i></span><span class="v">'+r[1](m)+'</span></div>';
+    });
+    return html+"</div>";
+  }
+  function render(){
+    var a = MEALS[+selA.value], b = MEALS[+selB.value];
+    document.getElementById("cardA").innerHTML = card(a);
+    document.getElementById("cardB").innerHTML = card(b);
+    var win = a.score>=b.score ? a : b, lose = win===a ? b : a;
+    var txt = "<b>"+win.brand+"</b> scores higher ("+win.score.toFixed(1)+" vs "+lose.score.toFixed(1)+"). ";
+    if (win.price < lose.price) txt += "It's also cheaper — "+money(win.price)+" vs "+money(lose.price)+". ";
+    else if (win.price > lose.price) txt += "But it costs more — "+money(win.price)+" vs "+money(lose.price)+". ";
+    if (win.sodium !== lose.sodium) txt += "Sodium: "+fmt(win.sodium)+" mg vs "+fmt(lose.sodium)+" mg. ";
+    txt += "Value: "+win.ppd.toFixed(1)+" vs "+lose.ppd.toFixed(1)+" points per $1.";
+    document.getElementById("cmpVerdict").innerHTML = txt;
+  }
+  selA.addEventListener("change", render); selB.addEventListener("change", render);
+  render();
+})();
+
+/* ================= SCORE CALCULATOR ================= */
+(function(){
+  var FIELDS = [
+    ["kcal","Calories (kcal)",0,1500,585,1,""],
+    ["sodium","Sodium (mg)",0,3000,1576,10,""],
+    ["satfat","Saturated fat (g)",0,30,7.5,0.5,""],
+    ["sugar","Sugar (g)",0,60,5,0.5,""],
+    ["protein","Protein (g)",0,80,29.5,0.5,""],
+    ["fibre","Fibre (g)",0,20,6.3,0.5,""]
+  ];
+  var wrap = document.getElementById("sliders"), state = {};
+  FIELDS.forEach(function(f){
+    state[f[0]] = f[4];
+    var div = document.createElement("div"); div.className = "slider-row";
+    div.innerHTML = '<div class="lab"><span>'+f[1]+'</span><output id="out-'+f[0]+'">'+f[4]+'</output></div>'+
+      '<input type="range" id="in-'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[5]+'" value="'+f[4]+'" aria-label="'+f[1]+'">';
+    wrap.appendChild(div);
+  });
+  function calc(){
+    var kcalPen = Math.max(0, state.kcal-350)/10;
+    var sodPen = Math.max(0, state.sodium-500)/60;
+    var satPen = state.satfat*2, sugPen = state.sugar*0.4;
+    var proBon = state.protein*0.25, fibBon = state.fibre*1.0;
+    var s = Math.max(0, 100 - kcalPen - sodPen - satPen - sugPen + proBon + fibBon);
+    var el = document.getElementById("calcScore");
+    el.textContent = s.toFixed(1);
+    el.style.color = s>=80 ? "var(--green)" : (s>=60 ? "var(--amber)" : "var(--red)");
+    document.getElementById("calcBreak").innerHTML =
+      "100 − <b>"+kcalPen.toFixed(1)+"</b> kcal − <b>"+sodPen.toFixed(1)+"</b> sodium − <b>"+satPen.toFixed(1)+"</b> sat fat − <b>"+sugPen.toFixed(1)+"</b> sugar + <b>"+proBon.toFixed(1)+"</b> protein + <b>"+fibBon.toFixed(1)+"</b> fibre"+
+      '<br><span style="font-size:12.5px">Defaults are GYG\'s healthiest meal — it scores 55.2. Zero everything except protein and fibre to see the ceiling.</span>';
+  }
+  FIELDS.forEach(function(f){
+    document.getElementById("in-"+f[0]).addEventListener("input", function(e){
+      state[f[0]] = parseFloat(e.target.value);
+      document.getElementById("out-"+f[0]).textContent = e.target.value;
+      calc();
+    });
+  });
+  calc();
+})();
+
+/* ================= GYG $6 CHECKER ================= */
+(function(){
+  var withSide = false;
+  var bNo = document.getElementById("sideNo"), bYes = document.getElementById("sideYes");
+  function render(){
+    bNo.setAttribute("aria-pressed", String(!withSide));
+    bYes.setAttribute("aria-pressed", String(withSide));
+    var usual = parseFloat(document.getElementById("miniPick").value);
+    var deal = 6 + (withSide ? 4.00 : 0);
+    var out = document.getElementById("gygCheckOut");
+    var html = "On 6 Dec: <span class='money'>"+money(deal)+"</span> · Everyday Mini Meal: <span class='money'>$9.90</span> · Usual à la carte for this Mini: <span class='money'>"+money(usual)+"</span> (saving <span class='money'>"+money(usual-6)+"</span> on the Mini itself). ";
+    if (!withSide) html += "<b>The $6 deal wins</b> — $3.90 cheaper than the Mini Meal, if you don't need a side.";
+    else html += "<b>The Mini Meal wins</b> — $6 + a $4.00 side = $10.00, which is $0.10 more than the everyday $9.90 Mini Meal that already includes a side.";
+    out.innerHTML = html;
+  }
+  bNo.addEventListener("click", function(){ withSide=false; render(); });
+  bYes.addEventListener("click", function(){ withSide=true; render(); });
+  document.getElementById("miniPick").addEventListener("change", render);
+  render();
+})();
+
+/* ================= DELIVERY CALCULATOR ================= */
+(function(){
+  var mealEl = document.getElementById("delMeal"), cntEl = document.getElementById("delCount");
+  function render(){
+    var price = Math.max(0, parseFloat(mealEl.value)||0);
+    var n = Math.max(1, Math.min(12, parseInt(cntEl.value)||1));
+    var inStore = price*n;
+    var food = price*1.09*n;
+    var smallFee = food < 12 ? 2.50 : 0;
+    var total = food + 4.80 + smallFee;
+    var per = total/n;
+    var delta = total - inStore;
+    var html = "McDelivery total: <span class='money'>"+money(total)+"</span> for "+n+" meal"+(n>1?"s":"")+
+      " (food "+money(food)+" incl. 9% delivery mark-up + $4.80 surcharge"+(smallFee?" + $2.50 small-order fee":"")+") — that's <span class='money'>+"+money(delta)+"</span> over the "+money(inStore)+" in-store price, or <span class='money'>"+money(per)+"</span> per person. ";
+    if (per <= 9) html += "Per person that's still at or under Saizeriya's $9.00 set lunch — fast food holds its edge, just.";
+    else if (per <= 14.27) html += "Per person that's past Saizeriya's $9.00 set lunch at NEX — a sit-down meal with free-flow drinks is now cheaper.";
+    else html += "Per person that's past even Pepper Lunch's $14.27 set at NEX — the restaurant is the better deal outright.";
+    html += '<br><span style="font-size:13px;color:var(--ink2)">Cross-check: one Big Mac Meal ($9.95 in-store) works out to $18.15 here vs the observed $18.25 McDelivery / ~$16.44 foodpanda — the model uses the 9% midpoint mark-up, so treat it as an estimate.</span>';
+    document.getElementById("delOut").innerHTML = html;
+  }
+  mealEl.addEventListener("input", render); cntEl.addEventListener("input", render);
+  render();
+})();
+
+/* ================= MCDONALD'S PLATTERS LOOKUP ================= */
+var PLATTERS = [["888 Plaza",7.65,9.6,6.65,8.15,7.1,9.15,5.65],["Admiralty Place",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Alocassia",7.9,10.0,6.7,9.0,7.2,9.7,6.0],["Anchor Point",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["AMK (Big Mac Centre)",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["AMK Ave 10",7.65,9.6,6.7,9.0,7.2,8.8,5.75],["AMK Ave 4",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["AMK Park",8.05,10.0,6.7,8.5,7.2,9.7,6.0],["Aperia Mall",7.4,9.85,6.3,9.0,7.2,9.45,6.0],["Beauty World Centre",7.65,10.0,6.3,9.0,7.2,9.45,6.0],["Bedok Mall",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Bedok North",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Bedok Reservoir",7.65,9.6,6.7,9.0,7.1,9.15,5.65],["Bedok Reservoir Park",7.75,9.95,6.3,9.0,7.2,9.45,6.0],["Bendemeer",8.05,9.6,6.7,9.0,7.65,9.15,6.15],["Bishan Junction 8",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Bishan Park",7.85,10.0,6.7,9.0,7.2,9.7,6.0],["Boat Quay",7.7,9.8,6.7,8.5,7.0,9.55,6.0],["Buangkok Square",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Bugis Junction",7.65,10.0,6.3,8.5,7.05,9.3,6.0],["Bugis Village",7.65,9.6,6.2,8.15,7.1,8.65,5.65],["Bukit Batok",7.55,10.0,6.8,9.0,7.2,9.45,6.0],["Bukit Batok Connection",7.9,10.0,7.2,9.0,7.2,9.7,6.0],["Bukit Batok East CC",7.65,9.6,6.7,9.0,6.8,8.45,5.65],["Bukit Batok West",7.65,9.6,6.7,9.0,6.8,8.45,5.65],["Bukit Gombak",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Bukit Panjang Plaza",7.65,9.6,6.7,9.0,7.2,8.65,5.75],["Caltex Dunearn",8.05,10.0,6.7,8.75,7.2,9.7,6.0],["Canberra",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Causeway Point",7.8,10.0,6.8,8.5,7.2,9.45,6.0],["Changi T2 Arrival Hall",8.4,10.0,7.2,9.0,7.65,9.7,6.2],["Changi T3 Arrival Hall",8.4,10.0,7.2,9.0,7.65,9.7,6.2],["Changi Transit Lounge",8.4,10.0,7.2,9.0,7.65,9.7,6.2],["Changi City Point",7.7,10.0,6.3,9.0,7.2,9.45,6.0],["Chinatown Point",7.65,10.0,6.55,8.5,7.2,9.45,6.0],["Choa Chu Kang 4 (Lot 1)",7.6,10.0,6.8,9.0,7.2,9.45,6.0],["Choa Chu Kang CC",7.65,9.3,6.2,9.0,7.1,9.05,5.65],["Choa Chu Kang Park",7.9,10.0,6.7,9.0,6.9,9.5,6.0],["Cineleisure",7.7,9.8,6.7,8.5,6.9,9.5,6.0],["Compass One",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Delta Sports Center",7.9,10.0,6.7,8.5,7.2,9.7,6.0],["Downtown East",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Dunearn Village",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["East Point Mall",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Elias Community Centre",7.75,9.95,6.3,8.25,7.2,9.45,6.0],["Fairprice Hub",7.4,9.75,6.3,9.0,7.2,9.45,6.0],["Fajar",7.7,10.0,6.3,9.0,7.2,9.45,6.0],["Farrer Road",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Forum Galleria",7.7,9.8,6.7,8.75,6.9,9.5,6.0],["Funan",7.7,9.6,6.7,8.5,6.9,9.5,6.0],["Gardens By The Bay",8.4,10.2,7.2,9.0,7.65,9.7,6.2],["Geylang East Central",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Great World",7.9,10.0,6.7,8.5,6.9,9.5,6.0],["Greenridge Shopping Centre",7.75,9.95,6.3,9.0,7.2,9.45,6.0],["Hillion Mall",7.75,9.95,6.3,9.0,7.2,9.45,6.0],["Hougang 1",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Hougang Ave 8",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Hougang Mall",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Hougang Street 21",8.05,9.6,6.2,8.5,7.65,9.15,6.15],["JEM",7.55,10.0,6.8,9.0,7.2,9.45,6.0],["Jewel",8.4,10.0,7.2,9.0,7.65,9.7,6.2],["Jurong Bowl",7.9,10.0,6.7,9.0,7.2,9.7,6.0],["Jurong Central Park",7.8,10.0,7.2,9.0,7.2,9.7,6.0],["Jurong East 24",7.9,10.0,6.7,9.0,7.65,8.8,6.15],["Jurong Green CC",7.7,10.0,6.3,9.0,7.2,9.45,6.0],["Jurong Point",7.55,10.0,6.8,9.0,7.2,9.45,6.0],["Jurong Spring Community Centre",7.75,9.95,6.3,9.0,7.2,9.45,6.0],["Kallang (Stadium)",8.4,10.0,7.2,9.0,7.2,9.7,6.0],["Keat Hong",7.6,10.0,6.8,9.0,7.2,9.45,6.0],["Khatib",8.05,9.6,6.7,8.5,7.65,9.15,6.15],["Le Quest",7.6,10.0,6.8,9.0,7.2,9.45,6.0],["Limbang Shopping Centre",7.7,10.0,6.3,9.0,7.2,9.45,6.0],["Loyang Point",7.65,10.0,6.3,9.0,7.2,9.45,6.0],["Mandai Wildlife Reserve",8.4,10.2,7.2,9.0,7.65,9.7,6.2],["Marina Square",7.9,10.0,6.7,9.0,6.9,9.5,6.0],["Marine Cove",7.8,10.0,6.7,9.0,6.9,9.5,6.0],["Metropolis",7.4,9.75,6.8,9.0,7.2,9.45,6.0],["Nanyang Technological University (NTU)",6.95,9.0,5.95,8.05,6.5,8.5,5.4],["NEX",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Northpoint",7.65,9.6,6.7,8.5,7.2,9.1,5.75],["One Punggol",7.9,10.0,6.7,9.0,7.2,9.7,6.0],["Our Tampines Hub",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Parklane",7.4,9.75,6.3,8.5,7.2,8.95,6.0],["Parkway Centre",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Pasir Ris Mall",7.75,9.7,6.3,8.5,7.2,8.95,6.0],["Pasir Ris West Plaza",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Paya Lebar Square",7.75,9.95,6.3,9.0,7.2,9.45,6.0],["People's Park",7.65,10.0,6.3,8.5,7.2,8.95,6.0],["Pioneer Mall",7.6,10.0,6.8,9.0,7.2,9.45,6.0],["Plaza Singapura",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Potong Pasir",7.5,9.8,6.3,9.0,7.2,9.45,6.0],["PSA (mTower)",7.7,9.9,7.2,9.0,6.9,9.5,6.0],["Punggol 21 Community Centre",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Punggol Digital District",7.65,10.0,6.8,8.5,7.2,8.95,6.0],["Punggol Northshore",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Punggol Oasis",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Queensway (Ridout Tea Garden)",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Regal",7.65,9.6,6.2,9.0,7.2,9.15,5.75],["Rivervale Mall",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Rivervale Plaza",8.15,10.0,6.8,8.5,7.2,9.45,6.0],["SAFRA Punggol",7.9,10.0,6.7,8.5,7.2,9.7,6.0],["SAFRA Toa Payoh",8.05,10.0,6.7,8.5,7.2,9.7,6.0],["SAFRA Yishun",7.9,10.0,7.2,8.5,7.2,9.7,6.0],["Seletar Mall",7.65,10.0,6.8,9.0,7.15,9.4,6.0],["Sembawang Mart",7.65,9.6,6.7,8.5,7.1,8.95,5.65],["Sembawang Shopping Centre",7.75,9.95,6.3,8.5,6.9,9.25,6.0],["Seng Kang Grand Mall",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Sengkang Sports Complex",8.4,10.0,7.2,8.5,7.2,9.7,6.0],["Senja",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Serangoon Avenue 3",7.65,9.6,6.7,8.5,7.1,9.15,5.65],["Shell Havelock",8.05,10.0,6.7,8.5,7.2,9.7,6.0],["Shell Hougang",7.9,10.0,6.7,9.0,6.9,9.0,6.0],["Shell Tampines",8.05,10.0,6.7,8.5,7.2,9.7,6.0],["Siglap Centre",7.9,10.0,6.7,9.0,7.2,9.7,6.0],["Siglap Community Club",7.65,10.0,6.3,9.0,7.2,9.45,6.0],["SpringLeaf Tower",7.7,9.8,6.7,8.5,7.15,9.65,6.0],["Sun Plaza",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Suntec City",7.7,9.8,6.7,8.5,6.9,9.5,6.0],["Taman Jurong",7.65,10.0,6.3,8.5,7.2,8.95,6.0],["Tampines (Kiosk)",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Tampines (near CPF building)",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Tampines East Community Club",7.55,10.0,6.8,9.0,7.2,9.45,6.0],["Tampines Green Court",7.55,10.0,6.8,9.0,7.2,9.45,6.0],["Tampines Greenview",7.55,10.0,6.3,9.0,7.2,9.45,6.0],["Tampines Neighborhood 3",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Tampines West CC",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Temasek Poly",6.7,8.75,6.0,8.05,6.2,8.35,5.4],["Tengah",7.75,10.0,6.3,9.0,7.2,8.95,6.0],["The Woodleigh Mall",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Thomson Community Club",7.65,10.0,6.8,9.0,7.2,9.45,6.0],["Tiong Bahru Plaza",7.75,10.0,6.8,8.5,7.2,9.45,6.0],["Toa Payoh Central",7.65,9.3,6.2,8.15,7.1,8.65,5.65],["Toa Payoh HDB Center",8.05,9.6,6.7,9.0,7.65,9.15,6.15],["Toa Payoh Lorong 1",7.75,9.95,6.3,8.5,7.2,9.45,6.0],["TradeHub 21",7.9,10.0,7.2,9.0,7.2,9.7,6.0],["United Square",7.9,10.0,6.7,8.5,6.9,9.5,6.0],["V Hotel",8.05,10.0,6.7,8.5,7.2,9.7,6.0],["Vista Point",7.65,9.6,6.65,8.15,7.1,9.15,5.65],["Vivo City",7.9,10.0,7.2,8.5,7.2,9.7,6.0],["Waterway Point",7.65,10.0,6.8,8.5,7.2,8.95,6.0],["West Coast Park",7.8,10.0,7.2,9.0,7.2,9.7,6.0],["White Sands Pasir Ris Central",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Woodgrove",7.65,10.0,6.3,8.5,7.2,9.45,6.0],["Woodlands Civic Centre",7.65,9.6,6.2,8.65,7.1,9.15,5.9],["Woodlands Mart",7.65,9.6,6.65,8.15,7.1,9.15,5.65],["Woodlands North Plaza",7.65,9.6,6.7,8.5,7.1,8.95,5.65],["Yew Tee Point",7.65,9.7,6.7,9.0,7.1,9.15,5.9],["Yio Chu Kang Sports Centre",7.65,9.95,6.2,8.5,7.1,9.65,5.65],["Yishun",7.4,9.5,6.3,8.5,7.2,9.1,6.0],["Yishun Blossom Spring",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["Yishun Ring Road",7.65,9.6,6.65,8.15,7.1,9.0,5.65],["ZhongShan Mall",7.65,10.0,6.8,8.5,7.2,9.45,6.0],["City Square Mall",7.75,9.9,6.75,8.25,7.2,8.95,6.0],["Clementi Ave 3",7.65,10.0,6.3,9.0,7.2,9.45,6.0],["Clementi Mall",7.65,10.0,6.8,9.0,7.2,9.45,6.0]];
+var PLAT_COLS = ["Outlet","Breakfast Deluxe","Deluxe Meal","Big Breakfast\u00ae","Big Breakfast\u00ae Meal","Hotcakes w/ Sausage","HwS Meal","Hotcakes"];
+(function(){
+  var body = document.getElementById("platRows");
+  var search = document.getElementById("platSearch");
+  var sortSel = document.getElementById("platSort");
+  var count = document.getElementById("platCount");
+  function render(){
+    var q = search.value.trim().toLowerCase();
+    var list = PLATTERS.filter(function(r){ return !q || r[0].toLowerCase().indexOf(q) >= 0; });
+    var si = parseInt(sortSel.value, 10);
+    list.sort(function(a, b){
+      if (si < 0) return a[0].localeCompare(b[0]);
+      return (a[si+1] - b[si+1]) || a[0].localeCompare(b[0]);
+    });
+    body.innerHTML = list.map(function(r){
+      var focus = (r[0] === "NEX" || r[0] === "The Woodleigh Mall");
+      var cells = '<td data-label="Outlet"><b>' + r[0] + '</b>' + (focus ? ' <span class="pill g">This comparison</span>' : '') + '</td>';
+      for (var i = 1; i < r.length; i++){
+        cells += '<td class="num" data-label="' + PLAT_COLS[i] + '">$' + r[i].toFixed(2) + '</td>';
+      }
+      return '<tr' + (focus ? ' class="plat-focus"' : '') + '>' + cells + '</tr>';
+    }).join("");
+    count.innerHTML = list.length ? ("Showing <b>" + list.length + "</b> of 155 outlets.") : "No outlet matches that search — try a shorter name.";
+  }
+  search.addEventListener("input", render);
+  sortSel.addEventListener("change", render);
+  render();
+})();
+
+/* ================= HEALTH ROI PROXY CALCULATOR ================= */
+(function(){
+  var sel = document.getElementById("roiOutlet");
+  var minEl = document.getElementById("roiMins"), fareEl = document.getElementById("roiFare");
+  var SCORE = 94.7, BASE_PRICE = 5.50, BASE_DELUXE = 10.00, GYG_ROI = 4.0;
+  var list = PLATTERS.slice().sort(function(a,b){ return a[0].localeCompare(b[0]); });
+  list.forEach(function(r){ sel.add(new Option(r[0]+" — Deluxe Meal "+money(r[2]), r[0])); });
+  sel.value = "Temasek Poly";
+  function render(){
+    var row = null;
+    for (var i=0;i<PLATTERS.length;i++) if (PLATTERS[i][0]===sel.value) row = PLATTERS[i];
+    if (!row) return;
+    var dm = row[2];
+    var pA = BASE_PRICE * dm / BASE_DELUXE;
+    var pB = BASE_PRICE + (dm - BASE_DELUXE);
+    var lo = Math.min(pA,pB), hi = Math.max(pA,pB);
+    var roiLo = SCORE/hi, roiHi = SCORE/lo;
+    var saveLo = BASE_PRICE - hi, saveHi = BASE_PRICE - lo;
+    var mins = Math.max(0, parseFloat(minEl.value)||0);
+    var fare = Math.max(0, parseFloat(fareEl.value)||0);
+    var html = "<b>"+row[0]+"</b> — Deluxe Meal <span class='money'>"+money(dm)+"</span> (real app price). "+
+      "Proxy Filet-O-Fish meal: <span class='money'>"+money(lo)+"–"+money(hi)+"</span> → proxy health ROI <b>"+roiLo.toFixed(1)+"–"+roiHi.toFixed(1)+" pts/$</b>"+
+      " — still "+(roiLo/GYG_ROI).toFixed(1)+"–"+(roiHi/GYG_ROI).toFixed(1)+"× GYG's "+GYG_ROI.toFixed(1)+" pts/$. ";
+    if (saveHi <= 0){
+      html += "This outlet costs <span class='money'>"+money(-saveHi)+"–"+money(-saveLo)+"</span> <b>more</b> per meal than NEX — there is no saving to chase, and none is needed: the ROI edge over GYG is already there at your local outlet.";
+    } else if (mins === 0 && fare === 0){
+      html += "Versus NEX it saves <span class='money'>"+money(saveLo)+"–"+money(saveHi)+"</span> per meal — real money only because you're already there.";
+    } else {
+      html += "Versus NEX it saves <span class='money'>"+money(saveLo)+"–"+money(saveHi)+"</span> per meal, but the trip costs ~"+mins+" extra minutes and <span class='money'>"+money(fare)+"</span> in fares — the fare alone is about <b>"+(fare/saveHi).toFixed(1)+"–"+(fare/saveLo).toFixed(1)+"× the saving</b>, before valuing the time. <b>Don't travel for the price</b>; the gain is only real if you're already there.";
+    }
+    document.getElementById("roiOut").innerHTML = html;
+  }
+  sel.addEventListener("change", render);
+  minEl.addEventListener("input", render); fareEl.addEventListener("input", render);
+  render();
+})();
+
+/* ============ MOBILE TABLE LABELS (for stacked-card layout) ============ */
+(function(){
+  var tables = document.querySelectorAll("table.data");
+  for (var t=0; t<tables.length; t++){
+    var heads = tables[t].querySelectorAll("thead th");
+    var labels = [];
+    for (var h=0; h<heads.length; h++) labels.push(heads[h].textContent.trim());
+    var rows = tables[t].querySelectorAll("tbody tr");
+    for (var r=0; r<rows.length; r++){
+      var cells = rows[r].querySelectorAll("td");
+      for (var c=0; c<cells.length && c<labels.length; c++){
+        if (!cells[c].hasAttribute("colspan")) cells[c].setAttribute("data-label", labels[c]);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
